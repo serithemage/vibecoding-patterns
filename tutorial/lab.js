@@ -89,3 +89,37 @@ function update(){
 addEventListener('scroll',update,{passive:true})
 addEventListener('resize',update)
 update()
+
+// Fixed 1 PB example, with equally sized jobs and no queue or retry overhead.
+const parallelism=document.querySelector('#parallelism')
+const speed=document.querySelector('#speed')
+function durationText(hours){
+  const minutes=Math.round(hours*60)
+  if(minutes>=1440) return Math.floor(Math.round(hours)/24)+"일 "+Math.round(hours)%24+"시간"
+  return Math.floor(minutes/60)+'시간 '+minutes%60+'분'
+}
+function estimate(){
+  const tasks=Number(parallelism.value), rate=Number(speed.value)
+  const hours=1e9/rate/3600
+  const table=document.querySelector('#estimate')
+  table.replaceChildren()
+  const usd=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0,minimumFractionDigits:0})
+  for(const [name,n,price] of [
+    ['EC2 한 대',1,0.192],
+    ['Fargate 온디맨드',tasks,4*0.04656+8*0.00511],
+    ['Fargate Spot',tasks,4*0.013968+8*0.001533]
+  ]){
+    const row=table.insertRow()
+    td(row,name)
+    td(row,durationText(hours/n))
+    td(row,usd.format(hours*price),name==='Fargate Spot'?'ok':'')
+  }
+  document.querySelector('#required').textContent='Fargate 동시 실행에 필요한 용량은 '+(4*tasks).toLocaleString('ko-KR')+' vCPU, 합계 처리량은 '+(tasks*rate/1000)+' GB/s입니다.'
+}
+parallelism.onchange=speed.onchange=estimate
+document.querySelector('#baseline').onclick=()=>{
+  parallelism.value='2000'
+  speed.value='50'
+  estimate()
+}
+estimate()

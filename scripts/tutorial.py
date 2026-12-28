@@ -24,6 +24,16 @@ tests = """<div id="checks" class="lab">
 <table aria-label="버전별 테스트 결과"><thead><tr><th>검사 조건</th><th>기대 초안</th><th>실제 추가</th><th>판정</th></tr></thead><tbody id="test-results"></tbody></table>
 <output id="verdict" aria-live="polite"></output></div>"""
 
+calculator = """<div id="batch" class="lab">
+<div class="actions">
+<label>동시 태스크 수 <select id="parallelism"><option>1</option><option>10</option><option>20</option><option>100</option><option>500</option><option selected>2000</option></select></label>
+<label>태스크당 처리 속도 <select id="speed"><option value="10">10 MB/s</option><option value="25">25 MB/s</option><option value="50" selected>50 MB/s</option><option value="100">100 MB/s</option></select></label>
+</div>
+<table aria-label="1 PB 처리 예상 시간과 컴퓨팅 비용"><thead><tr><th>실행 방식</th><th>소요 시간</th><th>컴퓨팅 비용</th></tr></thead><tbody id="estimate"></tbody></table>
+<output id="required" aria-live="polite"></output>
+<p>1 PB 전체를 읽는 이론값입니다. 대기·중단·저장·네트워크 비용은 제외합니다. 여기서는 AWS 자원을 생성하지 않습니다.</p>
+<button id="baseline" class="secondary">26장 가정으로 초기화</button></div>"""
+
 def picture(name, desc):
     svg = (root/'assets/art'/f'{name}.svg').read_text()
     return svg.replace('<svg ',f'<svg role="img" aria-label="{desc}" ',1)
@@ -36,7 +46,8 @@ def build_tutorial(fonts_css,licenses):
         nav.append(f'<a href="#part{i}"><b>{i:02}</b>{title}</a>')
         article=subprocess.check_output(['pandoc','-f','gfm','-t','html5','--wrap=none','--shift-heading-level-by=1',str(file)],text=True)
         article=article.replace('<!-- demo -->',demo).replace('<!-- tests -->',tests)
-        article=re.sub(r'<!-- figure:(\w+) -->',lambda m:'<figure>'+picture(m[1],title)+'</figure>',article)
+        article=article.replace('<!-- batch-calculator -->',calculator)
+        article=re.sub(r'<!-- figure:(\w+) -->',lambda m:'<figure>'+picture(m[1],'완료한 파일을 남기고 중단 지점부터 다시 실행' if m[1]=='spot' else title)+'</figure>',article)
         body.append(f'<section id="part{i}"><div class="line"><span>{i:02} / 07</span><a href="../index.html#{start}">슬라이드 {start}–{end}장 ↗</a></div>{article}</section>')
     dest.mkdir(parents=True,exist_ok=True)
     with (source/'meetup.csv').open() as f:

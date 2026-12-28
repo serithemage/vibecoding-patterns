@@ -19,7 +19,7 @@
 
 ## 튜토리얼
 
-[밋업 명단으로 배우는 바이브 코딩](https://serithemage.github.io/vibecoding-patterns/vibe-coding-tutorial/)은 7개 장으로 구성했습니다. 예상 학습 시간은 약 35분입니다. 별도 가입이나 유료 도구 없이 브라우저에서 가상 명단 처리와 수정 전후 테스트를 실행할 수 있습니다. [튜토리얼 원고](tutorial/README.md)에는 각 장의 주제와 수정 방법이 있습니다.
+[밋업 명단으로 배우는 바이브 코딩](https://serithemage.github.io/vibecoding-patterns/vibe-coding-tutorial/)은 7개 장으로 구성했습니다. 예상 학습 시간은 약 35분입니다. 별도 가입이나 유료 도구 없이 브라우저에서 가상 명단 처리와 수정 전후 테스트를 실행할 수 있습니다. [1 PB 배치 계산기](https://serithemage.github.io/vibecoding-patterns/vibe-coding-tutorial/#batch)에서 동시 실행 수와 처리 속도에 따른 차이도 확인할 수 있습니다. [튜토리얼 원고](tutorial/README.md)에는 각 장의 주제와 수정 방법이 있습니다.
 
 ## 파일 위치
 

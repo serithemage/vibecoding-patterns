@@ -842,10 +842,97 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </svg></figure>
 
 <p>파일 열 개가 서로 독립적이고 각 파일에 한 시간이 걸린다고 합시다. 같은 단가의 장비를 쓰면 한 대로 열 시간과 열 대로 한 시간은 총 사용량이 같습니다. 장비 준비, 전송, 결과 합치기에 시간이 들면 차이가 생깁니다. 같은 주소가 여러 파일에 들어 있다면 저장 시점에 중복을 막아야 합니다.</p>
-<p>스팟 인스턴스는 남는 컴퓨팅 용량을 할인된 가격으로 쓰되 중단될 수 있습니다. 로보코의 <a href="https://roboco.io/posts/serverless-autoresearch-vibe-coding/">서버리스 실험 사례</a>에서는 병렬로 시도할 수 있는 학습 실험에 스팟을 썼습니다. <a href="https://spot.roboco.io/">스팟 대시보드</a>의 용량 확보 점수는 작업이 끝까지 실행된다는 보장이 아닙니다.</p>
-<p><strong>직접 해보기</strong>　파일 여섯 개를 끝낸 뒤 중단됐다고 가정하세요. 완료 기록이 없으면 남은 네 개가 무엇인지 알 수 없습니다. 아래 질문을 내 업무에 맞게 바꾸면 운영 계획이 됩니다.</p>
+<h3 id="개인-프로젝트에서-스팟을-먼저-검토할-때">개인 프로젝트에서 스팟을 먼저 검토할 때</h3>
+<p>공개 기상 관측 기록을 모아 지역별 월 강수량 지도를 만든다고 해 봅시다. 오늘 밤 계산이 끊겨도 내일 이어 갈 수 있다면 <strong>중단된 부분만 다시 실행하도록 설계하고 스팟을 먼저 검토하세요.</strong> 정해진 시각에 꼭 끝내야 하는 작업에는 여유 시간이나 온디맨드 대안을 마련하세요.</p>
+<p><a href="https://roboco.io/posts/serverless-autoresearch-vibe-coding/">로보코의 서버리스 실험</a>은 독립적인 학습 실험을 SageMaker Spot으로 나눠 실행한 사례입니다. 여기서는 같은 원리를 데이터 집계에 적용합니다. 아래 1 PB 사례는 설계와 비용 계산을 위한 가정입니다. 실제로 1 PB를 처리하지 않았습니다.</p>
+<figure><svg role="img" aria-label="완료한 파일을 남기고 중단 지점부터 다시 실행" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 524 540" data-sketch="true" stroke-linecap="round" stroke-linejoin="round" font-family="Gaegu,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-weight="700" text-anchor="middle" letter-spacing="0">
+<path d="M62 129C16 117 14 57 94 60C112 9 198 16 204 66Q260 63 246 103Q242 125 204 126L61 129" transform="translate(0 0)" fill="none" stroke="#162e42" stroke-width="6" data-wait="0"></path>
+<path d="M95 84L124 83" transform="translate(0 0)" fill="none" stroke="#007c73" stroke-width="6" data-wait="0"></path>
+<path d="M132 81L177 81" transform="translate(0 0)" fill="none" stroke="#007c73" stroke-width="6" data-wait="0"></path>
+<path d="M116 98L151 97" transform="translate(0 0)" fill="none" stroke="#007c73" stroke-width="6" data-wait="0"></path>
+<path d="M135 153L133 207" transform="translate(0 0)" fill="none" stroke="#162e42" stroke-width="5" data-wait="0"></path>
+<path d="M114 189L133 207L150 186" transform="translate(0 0)" fill="none" stroke="#162e42" stroke-width="5" data-wait="0"></path>
+<path d="M0 0L82 -3L114 30L118 148L3 152L0 0" transform="translate(29 245)" fill="none" stroke="#162e42" stroke-width="5" data-wait="0"></path>
+<path d="M81 0L79 32L110 31" transform="translate(29 245)" fill="none" stroke="#162e42" stroke-width="5" data-wait="0"></path>
+<path d="M20 49L88 47" transform="translate(29 245)" fill="none" stroke="#162e42" stroke-width="5" data-wait="0"></path>
+<path d="M21 65L64 63" transform="translate(29 245)" fill="none" stroke="#162e42" stroke-width="5" data-wait="0"></path>
+<path d="M0 0Q12 10 22 27Q44 -9 79 -37" transform="translate(50 353)" fill="none" stroke="#007c73" stroke-width="10" data-wait="0"></path>
+<path d="M0 0L82 -3L114 30L118 148L3 152L0 0" transform="translate(195 245)" fill="none" stroke="#162e42" stroke-width="5" data-wait="0"></path>
+<path d="M81 0L79 32L110 31" transform="translate(195 245)" fill="none" stroke="#162e42" stroke-width="5" data-wait="0"></path>
+<path d="M20 49L88 47" transform="translate(195 245)" fill="none" stroke="#162e42" stroke-width="5" data-wait="0"></path>
+<path d="M21 65L64 63" transform="translate(195 245)" fill="none" stroke="#162e42" stroke-width="5" data-wait="0"></path>
+<path d="M0 0Q12 10 22 27Q44 -9 79 -37" transform="translate(216 353)" fill="none" stroke="#007c73" stroke-width="10" data-wait="0"></path>
+<path d="M326 178L312 216L338 210L321 255" transform="translate(0 0)" fill="none" stroke="#c64c29" stroke-width="8" data-wait="320"></path>
+<text x="332" y="152" font-size="33" fill="#c64c29" data-wait="0">중단</text>
+<path d="M0 0L82 -3L114 30L118 148L3 152L0 0" transform="translate(364 245)" fill="none" stroke="#162e42" stroke-width="5" data-wait="0"></path>
+<path d="M81 0L79 32L110 31" transform="translate(364 245)" fill="none" stroke="#162e42" stroke-width="5" data-wait="0"></path>
+<path d="M20 49L88 47" transform="translate(364 245)" fill="none" stroke="#162e42" stroke-width="5" data-wait="0"></path>
+<path d="M21 65L64 63" transform="translate(364 245)" fill="none" stroke="#162e42" stroke-width="5" data-wait="0"></path>
+<text x="171" y="455" font-size="34" fill="#162e42" data-wait="0">저장 완료</text>
+<path d="M254 489C317 532 417 507 421 422" transform="translate(0 0)" fill="none" stroke="#007c73" stroke-width="7" data-wait="0"></path>
+<path d="M403 443L421 418L443 448" transform="translate(0 0)" fill="none" stroke="#007c73" stroke-width="7" data-wait="0"></path>
+<text x="429" y="383" font-size="31" fill="#007c73" data-wait="0">재개</text>
+</svg></figure>
+
+<h4 id="1-s3에서-여러-작업이-서로-다른-파일을-읽게-만듭니다">1. S3에서 여러 작업이 서로 다른 파일을 읽게 만듭니다</h4>
+<p>이미 서울 리전 S3에 있는 <strong>압축 후 1 PB</strong>의 기상 관측 자료를 한 번 읽습니다. 이번 예시는 관측소별로 매시간 기록한 강수량을 월별로 합산하고, 지역별로 관측소 합계의 평균을 구합니다. 관측소 수가 많은 지역의 값이 무조건 커지지 않도록 관측소별로 먼저 합칩니다. 누락된 시간은 강수량 0과 구분해 기록합니다.</p>
+<ul>
+<li><strong>형식</strong>　열 단위로 읽는 Parquet에 관측소, 관측 시각, 강수량 등을 넣고 압축합니다. 필요한 열만 읽으면 실제 읽는 양이 줄 수 있습니다.</li>
+<li><strong>파티션</strong>　날짜와 지역으로 폴더처럼 경로를 나눕니다. 예를 들어 <code>date=2026-07-01/region=seoul/part-001.parquet</code>입니다. 서울의 7월만 필요할 때 다른 지역과 달은 건너뛸 수 있습니다.</li>
+<li><strong>크기</strong>　파일당 약 500 MB를 출발점으로 잡습니다. 작은 파일이 너무 많으면 여는 데 시간이 들고, 너무 크면 실패한 파일을 다시 읽는 부담이 커집니다. <a href="https://docs.aws.amazon.com/athena/latest/ug/performance-tuning-data-optimization-techniques.html">AWS의 데이터 구성 지침</a>을 참고해 실제 표본으로 조정하세요.</li>
+</ul>
+<h4 id="2-step-functions가-2만-묶음을-배분합니다">2. Step Functions가 2만 묶음을 배분합니다</h4>
+<p>1 PB를 10¹⁵바이트로 놓으면 500 MB짜리 파일 약 200만 개입니다. 파일 100개를 한 묶음으로 만들어 <strong>50 GB씩 2만 묶음</strong>으로 나눕니다. 각 묶음이 읽을 S3 경로를 목록 파일에 적고, 목록 파일의 위치만 작업에 넘깁니다.</p>
+<ol type="1">
+<li><a href="https://docs.aws.amazon.com/step-functions/latest/dg/state-map-distributed.html">Step Functions Distributed Map</a>이 목록을 읽고, 동시에 진행할 작업 수를 최대 2,000개로 제한합니다.</li>
+<li>각 하위 Standard 워크플로가 <a href="https://docs.aws.amazon.com/step-functions/latest/dg/connect-ecs.html">ECS 작업을 실행하고 완료를 기다립니다</a>. 용량 공급자는 <code>FARGATE_SPOT</code>을 선택합니다. 2,000개는 동시에 실행할 컨테이너 작업의 수입니다. 서버를 직접 2,000대 준비할 필요는 없습니다.</li>
+<li>태스크는 파일을 순서대로 읽고, 입력 파일과 처리 버전별로 고유한 경로에 부분 결과를 저장합니다. 저장이 끝나면 완료 기록을 남깁니다. 중단 시 하위 워크플로가 대기 후 제한된 횟수만 다시 시도하고, 새 태스크는 완료한 파일을 건너뜁니다.</li>
+<li>최종 집계는 입력 목록과 결과를 대조합니다. 빠진 파일이 있으면 해당 묶음만 다시 처리하고, 모든 결과가 하나씩 있을 때 지역별 통계를 만듭니다.</li>
+</ol>
+<p><a href="https://docs.aws.amazon.com/AmazonECS/latest/developerguide/fargate-capacity-providers.html">스팟 용량</a>은 항상 확보할 수 있는 자원이 아닙니다. 중단 예고를 받으면 새 파일 읽기를 멈추고 작업 상태를 기록하세요. 중단 예고를 놓쳐도 이전에 완료한 파일부터 복구할 수 있어야 합니다.</p>
+<h4 id="3-병렬-처리와-할인-효과를-나눠-봅니다">3. 병렬 처리와 할인 효과를 나눠 봅니다</h4>
+<p><a href="https://serithemage.github.io/vibecoding-patterns/#26">26장 표</a>의 모든 작업은 Linux x86, 4 vCPU와 메모리 8 GB급입니다. 한 작업이 초당 50 MB를 읽고 집계한다는 가정입니다. 같은 사양에서도 EC2와 Fargate의 실제 속도는 다를 수 있습니다.</p>
+<div id="batch" class="lab">
+<div class="actions">
+<label>동시 태스크 수 <select id="parallelism"><option>1</option><option>10</option><option>20</option><option>100</option><option>500</option><option selected>2000</option></select></label>
+<label>태스크당 처리 속도 <select id="speed"><option value="10">10 MB/s</option><option value="25">25 MB/s</option><option value="50" selected>50 MB/s</option><option value="100">100 MB/s</option></select></label>
+</div>
+<table aria-label="1 PB 처리 예상 시간과 컴퓨팅 비용"><thead><tr><th>실행 방식</th><th>소요 시간</th><th>컴퓨팅 비용</th></tr></thead><tbody id="estimate"></tbody></table>
+<output id="required" aria-live="polite"></output>
+<p>1 PB 전체를 읽는 이론값입니다. 대기·중단·저장·네트워크 비용은 제외합니다. 여기서는 AWS 자원을 생성하지 않습니다.</p>
+<button id="baseline" class="secondary">26장 가정으로 초기화</button></div>
+
+<p>작업 하나로 1 PB를 읽으면 10억 MB ÷ 50 MB/s = 2천만 초, 약 5,556시간입니다. 2,000개가 쉬지 않고 균등하게 나눠 처리한다면 10,000초, 약 2시간 47분입니다. 동시에 일하는 수가 늘어도 모든 작업의 실행 시간을 더하면 같습니다. <strong>병렬화는 대기 시간을 줄이고, 스팟 할인은 시간당 요금을 낮춥니다.</strong></p>
+<p>서울 리전 2026년 12월 28일 조회 기준, 미국 달러로 계산했습니다. 아래 요금은 예제에 고정한 값입니다. 실제 실행 전에는 최신 단가를 확인하세요.</p>
+<table>
+<thead>
+<tr>
+<th>기준</th>
+<th>시간당 계산식</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://aws.amazon.com/ec2/pricing/on-demand/">EC2 Linux 온디맨드</a></td>
+<td>c6i.xlarge 1대 $0.192</td>
+</tr>
+<tr>
+<td><a href="https://aws.amazon.com/fargate/pricing/">Fargate 온디맨드</a></td>
+<td>4 × $0.04656 + 8 × $0.00511 = $0.22712</td>
+</tr>
+<tr>
+<td><a href="https://aws.amazon.com/fargate/pricing/">Fargate Spot</a></td>
+<td>4 × $0.013968 + 8 × $0.001533 = $0.068136</td>
+</tr>
+</tbody>
+</table>
+<p>이 사례에서 Fargate Spot의 단가는 Fargate 온디맨드보다 70% 낮습니다. EC2 한 대와 비교하면 컴퓨팅 비용은 약 65% 줄어듭니다. 실제 스팟 가격은 변합니다. 표에는 컨테이너 시작, 용량 대기, 중단과 재실행, 마지막 병합이 빠져 있습니다. Fargate는 이미지 다운로드부터 과금하며 Linux에서는 최소 1분을 청구합니다. S3 저장·요청, EBS, 네트워크, 로그, <a href="https://aws.amazon.com/step-functions/pricing/">Step Functions</a>와 세금도 별도입니다.</p>
+<h4 id="4-개인-예산으로는-50-gb부터-확인하세요">4. 개인 예산으로는 50 GB부터 확인하세요</h4>
+<p>서울에서 원본 1 PB를 직접 복사해 한 달 동안 <a href="https://aws.amazon.com/s3/pricing/">S3 Standard</a>에 보관하면 다른 사용량이 없을 때 저장료만 <strong>약 $21,984</strong>입니다. 1 PB는 S3 과금 단위로 약 931,323 GB입니다. 첫 51,200 GB에 $0.025, 다음 460,800 GB에 $0.024, 나머지에 $0.023을 곱한 값입니다. 공개 데이터도 비용 부담 주체와 리전을 먼저 확인하세요. 가능한 경우 필요한 파티션만 원래 위치에서 읽습니다.</p>
+<p>목표인 2,000개를 동시에 돌리려면 Fargate Spot <strong>8,000 vCPU</strong> 할당량과 충분한 서브넷 IP, 초당 합계 100 GB의 처리량이 필요합니다. <a href="https://docs.aws.amazon.com/general/latest/gr/ecs-service.html">동시 실행 할당량</a>과 <a href="https://docs.aws.amazon.com/AmazonECS/latest/developerguide/throttling.html">시작 속도 제한</a>도 확인하세요. <a href="https://spot.roboco.io/">로보코의 스팟 대시보드</a>는 EC2 인스턴스를 비교할 때 참고하세요. Fargate Spot의 확보 가능성을 알려 주는 지표는 아닙니다.</p>
+<p><strong>직접 해보기</strong>　계산기에서 병렬 작업 수를 2,000에서 20으로 바꿔 보세요. 실행 시간만 늘어나는 이유를 생각해 보세요. 실제 프로젝트라면 처음에는 50 GB 한 묶음만 처리해 속도와 비용을 기록하고, 10개, 100개 순으로 늘리며 처리량이 따라오는지 확인합니다.</p>
 <blockquote>
-<p>작업이 중간에 멈춘 뒤 완료한 파일을 어떻게 구분할까? 다시 시작할 때 중복 결과가 생기지 않는지 검증할 예도 하나 들어 줘.</p>
+<p>1 PB 중 50 GB로 먼저 속도를 재고 전체 비용을 추정할 계획을 세워 줘. 스팟이 중단되면 끝낸 파일은 건너뛰게 해 줘. 아직 실행하지 마.</p>
 </blockquote>
 <h3 id="다음-업무에-가져갈-세-문장">다음 업무에 가져갈 세 문장</h3>
 <ol type="1">
@@ -947,4 +1034,38 @@ function update(){
 addEventListener('scroll',update,{passive:true})
 addEventListener('resize',update)
 update()
+
+// Fixed 1 PB example, with equally sized jobs and no queue or retry overhead.
+const parallelism=document.querySelector('#parallelism')
+const speed=document.querySelector('#speed')
+function durationText(hours){
+  const minutes=Math.round(hours*60)
+  if(minutes>=1440) return Math.floor(Math.round(hours)/24)+"일 "+Math.round(hours)%24+"시간"
+  return Math.floor(minutes/60)+'시간 '+minutes%60+'분'
+}
+function estimate(){
+  const tasks=Number(parallelism.value), rate=Number(speed.value)
+  const hours=1e9/rate/3600
+  const table=document.querySelector('#estimate')
+  table.replaceChildren()
+  const usd=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0,minimumFractionDigits:0})
+  for(const [name,n,price] of [
+    ['EC2 한 대',1,0.192],
+    ['Fargate 온디맨드',tasks,4*0.04656+8*0.00511],
+    ['Fargate Spot',tasks,4*0.013968+8*0.001533]
+  ]){
+    const row=table.insertRow()
+    td(row,name)
+    td(row,durationText(hours/n))
+    td(row,usd.format(hours*price),name==='Fargate Spot'?'ok':'')
+  }
+  document.querySelector('#required').textContent='Fargate 동시 실행에 필요한 용량은 '+(4*tasks).toLocaleString('ko-KR')+' vCPU, 합계 처리량은 '+(tasks*rate/1000)+' GB/s입니다.'
+}
+parallelism.onchange=speed.onchange=estimate
+document.querySelector('#baseline').onclick=()=>{
+  parallelism.value='2000'
+  speed.value='50'
+  estimate()
+}
+estimate()
 </script></html>

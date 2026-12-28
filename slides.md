@@ -50,6 +50,16 @@ style: |
   section h2,section.pattern h2 {font-size:56px}
   section.ink p {font-family:Gaegu,"Apple SD Gothic Neo",sans-serif;font-weight:700;font-size:34px;line-height:1.2;letter-spacing:-.025em}
 
+  section.pattern.batch {padding-top:36px}
+  section.batch h2 {font-size:49px;margin-bottom:16px}
+  section.batch > p {margin:8px 0;font-size:26px;line-height:1.42}
+  section.batch img,section.batch .drawing {top:22px;right:65px;width:172px;height:174px}
+  section.batch table {margin:10px 0 0;font-size:26px}
+  section.batch table td,section.batch table th {padding:7px 10px}
+  section.batch table :is(td,th):not(:first-child) {text-align:right}
+  section.batch table tbody tr:last-child {background:#dbf2df;color:#07594d;font-weight:700}
+  section.batch table + p {font-size:21px;margin-top:14px}
+  section.batch blockquote {bottom:102px}
   section.links {display:block;text-align:center;padding:0}
   section.links h2 {position:absolute;top:38px;left:0;width:100%}
   section.links h3,section.links p {position:absolute;margin:0;width:600px;left:28px}
@@ -433,21 +443,25 @@ Claude Code, Codex, Antigravity 중 익숙한 도구로 작은 일을 맡겨 보
 <!-- 25:45–26:45 | 서로 독립적인 작업을 나눠 동시에 처리하고 곧바로 자원을 반납합니다. Hurry Up and Get Idle이라고 부르는 방식입니다. 한 대로 열 시간과 열 대로 한 시간은 단가가 같고 준비 시간이 없을 때 계산 비용이 같습니다. 실제로는 파일 전송과 결과 통합도 필요합니다. -->
 
 ---
-<!-- _class: pattern -->
-<!-- _footer: "[로보코 · Spot Placement Score × Price](https://spot.roboco.io/)" -->
-## 중간에 멈춰도 되는 일인가요?
+<!-- _class: pattern batch -->
+<!-- _footer: "[서울 리전 요금 · 2026. 12. 28.](https://aws.amazon.com/fargate/pricing/)　[계산 가정과 비용 계산기](https://serithemage.github.io/vibecoding-patterns/vibe-coding-tutorial/#batch)" -->
+## 개인 프로젝트의 대량 배치에는 스팟부터
 
-AWS 스팟 인스턴스는 남는 컴퓨팅 용량을<br>할인된 가격에 쓰지만 중단될 수 있습니다.
-
-**파일마다 결과를 저장**하면<br>남은 파일부터 다시 시작할 수 있습니다.
-
-가격과 용량 확보 가능성을 함께 보세요.
+**1 PB 기상 관측 기록에서 지역별 강수량 집계**<br>S3에 날짜·지역별로 나눠 저장합니다. 파일은 약 500 MB의 Parquet 형식입니다.<br>Step Functions가 작업을 나눠 ECS에서 Fargate Spot 태스크를 병렬로 실행합니다.
 
 ![처리한 파일을 남기고 중단 지점부터 재개](assets/art/spot.svg)
 
-> 파일 열 개 중 여섯 개를 처리한 뒤 작업이 멈췄어.<br>완료한 파일을 확인하고 남은 네 개부터 재개하도록 설계해 줘.
+| 실행 방식 | 동시 실행 | 예상 처리 시간 | 예상 컴퓨팅 비용 |
+| --- | ---: | ---: | ---: |
+| EC2 온디맨드 · c6i.xlarge | 1대 | 231일 12시간 | $1,067 |
+| Fargate 온디맨드 | 2,000개 | 2시간 47분 | $1,262 |
+| Fargate Spot | 2,000개 | 2시간 47분 | $379 |
 
-<!-- 26:45–28:00 | 열 대를 바로 확보할 수 있다는 보장은 없습니다. 배치 점수는 요청한 용량을 얻을 가능성을 나타내며 중단 확률과는 다릅니다. 영상 변환처럼 파일별 재시도가 쉬운 작업이 적합합니다. 한 번 중단되면 처음부터 다시 해야 하는 일이라면 절약분을 잃을 수 있습니다. -->
+서울 · Linux · 작업당 4 vCPU / 8 GB · 50 MB/s 가정. 저장료와 시작·재시도·병합 등은 제외한 이론값입니다.<br>동시 2,000개에는 8,000 vCPU 할당량과 여유 용량이 필요합니다. 스팟 용량은 보장되지 않습니다.
+
+> 1 PB 중 50 GB로 먼저 속도를 재고 전체 비용을 추정할 계획을 세워 줘.<br>스팟이 중단되면 끝낸 파일은 건너뛰게 해 줘. 아직 실행하지 마.
+
+<!-- 26:45–28:00 | 개인 프로젝트에서 마감이 유연하고 다시 시작할 수 있는 배치라면 스팟을 먼저 검토합니다. 공개 기상 데이터가 이미 S3에 있다고 가정합니다. 날짜와 지역별로 나눈 파일 100개씩을 한 묶음으로 만들어 총 2만 묶음을 처리합니다. Step Functions의 Distributed Map으로 최대 2천 개씩 ECS 작업을 실행합니다. 병렬화로 시간이 줄고 스팟 할인으로 단가가 내려갑니다. 2천 개는 서버 대수가 아니라 동시 실행 목표입니다. 스팟 vCPU 한도 8천 개와 여유 용량이 필요합니다. 실패하면 해당 묶음의 완료 기록을 읽어 미완료 파일만 다시 처리합니다. 직접 1 PB를 한 달 보관하면 S3 표준 저장료만 약 2만 2천 달러입니다. 개인이라면 원본 복사 없이 작은 표본부터 시험하세요. -->
 
 ---
 <!-- _class: ink links -->
