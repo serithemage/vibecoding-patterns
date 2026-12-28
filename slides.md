@@ -21,6 +21,7 @@ style: |
   section.metr img,section.metr .drawing {top:99px;right:52px;width:1176px;height:518px}
   section.metr p:last-of-type {position:absolute;top:601px;font-size:27px}
   section.metr footer {left:52px;bottom:18px}
+  section.metr.growth p:last-of-type {top:584px;margin:0;font-size:26px;line-height:1.45}
   code { font-size:.86em; color:#16364a; background:#f3e9d4 }
   section.pattern {display:block!important;align-content:start;justify-content:start;padding:56px 76px 0;font-size:31px;line-height:1.48;word-break:keep-all}
   section.pattern h2 {margin:0 0 22px;padding:0}
@@ -111,15 +112,15 @@ style: |
 <!-- 01:45–03:00 | METR은 소프트웨어 중심 과제에서 사람의 소요 시간과 AI의 성공률을 비교합니다. 왼쪽 GPT-2는 수 초, GPT-4는 약 4분입니다. 각 점은 AI가 절반의 확률로 성공하는 과제의 난이도입니다. AI의 실행 시간이 아닙니다. 눈금 사이의 거리가 같으면 증가한 비율도 같습니다. 이제 오른쪽 점을 보면서 축을 바꿔 보겠습니다. -->
 
 ---
-<!-- _class: metr -->
-<!-- _footer: "[METR · Time Horizon 1.1 데이터](https://metr.org/time-horizons/)　2026. 9. 8.　26개 모델 · 성공률 50% 기준" -->
-## 선형축으로 바꾸면 몇 시간씩 늘어났는지 보입니다
+<!-- _class: metr growth -->
+<!-- _footer: "[그래프 · METR TH1.1](https://metr.org/time-horizons/)　26개 모델 · 성공률 50%　｜　[후속 연구 · TH1.1 + TH2](https://metr.org/blog/2026-11-20-q4-2026-capability-update/)　2026. 11. 20." -->
+## AI가 해내는 과제의 길이가 기하급수적으로 늘었습니다
 
-![METR 선형축 그래프](assets/art/linear.svg)
+![기존 METR 평가에서 AI가 50% 확률로 해결하는 과제의 길이와 측정 한계](assets/art/linear.svg)
 
-같은 26개 모델입니다. **4시간 간격**으로 보니 최근 모델의 차이가 더 크게 보입니다.
+기존 시험으로는 최신 AI의 한계를 가늠하기 어려워져 METR은 **새 과제 36개**를 도입했습니다.<br>후속 연구에서 AI가 50% 확률로 해내는 과제의 길이는 **약 3.6개월마다 두 배**로 늘었습니다.
 
-<!-- 03:00–04:15 | 축만 바뀌었습니다. 마지막 점은 Claude Mythos Preview 초기 평가로 약 17시간입니다. 80% 성공 기준으로 바꾸면 약 3시간입니다. 50% 기준의 95% 신뢰구간도 약 8.5시간에서 55시간으로 넓습니다. 익숙한 업무 전체를 맡기기 전에 결과를 확인할 작은 단위를 정해야 합니다. -->
+<!-- 03:00–04:15 | 방금 보신 점 그대로, 세로축만 바꿨습니다. 전문가가 몇 분 걸리는 일에서 몇 시간 걸리는 일로 늘었습니다. 여기서 중요한 건 오른쪽 위 노란 영역입니다. 반에서 가장 잘하는 학생들이 시험의 어려운 문제까지 거의 다 맞히면, 그보다 얼마나 더 어려운 문제를 풀 수 있을지 알기 어렵겠죠. METR의 기존 평가도 이렇게 포화됐습니다. 그래서 연구진은 답을 바로 채점하기 어려운 연구와 판단 과제까지 포함한 TH2를 만들었습니다. 화면은 이전 시험의 그래프입니다. 2026년 11월에 기존 과제와 새 과제 36개를 합쳐 분석한 결과, AI가 절반의 확률로 해내는 과제의 길이는 약 3.6개월마다 두 배가 됐습니다. 모든 업무에서 AI 실력이 그 속도로 늘어난다는 뜻은 아닙니다. 그렇다면 지금 내 AI가 어떤 일을 할 수 있는지는 어떻게 확인할까요? -->
 
 ---
 <!-- _class: pattern -->
