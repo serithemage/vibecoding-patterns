@@ -809,19 +809,88 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
 <p>이름을 지우는 방법에는 또 다른 문제가 있습니다. 파일 안에 중복이 한 줄도 없어도 월요일에 처리한 명단을 화요일에 다시 처리하면 같은 사람에게 안내가 또 갈 수 있습니다. <strong>한 파일의 중복과 두 번 실행한 결과의 중복</strong>은 서로 다른 문제입니다.</p>
 <p><a href="https://roboco.io/posts/vibe-coding-and-xyproblem/">로보코의 XY 문제 글</a>에도 비슷한 예가 나옵니다. “테스트를 통과시켜 줘”라는 요청은 프로그램의 잘못을 바로잡아도, 검사 기준을 느슨하게 바꿔도 충족될 수 있습니다. 목적을 덧붙이면 둘 중 어느 쪽을 원하는지 분명해집니다.</p>
-</article><article id="slide8"><h3><a href="../index.html#8" aria-label="슬라이드 8장 열기">08 ↗</a>개인정보를 보관하지 않고도 참가자와 소통할 수 있을까?</h3><p>밋업 당일 아침에 행사 장소가 바뀌었습니다. “문자 발송 기능을 만들어 줘”라고 요청하면 전화번호를 어디에 저장할지부터 고민하게 됩니다. 정작 운영진이 원하는 것은 참가자가 출발 전에 변경 사실을 알고, 새 장소를 찾기 어려울 때 질문할 수 있는 것입니다.</p>
-<p><a href="https://intent.roboco.io/">로보코의 의도 공학</a>에서는 해결 방법을 고르기 전에 사람이 <strong>왜 필요한지, 어떤 결과를 원하는지, 어디까지 허용하는지</strong>를 정합니다.</p>
+</article><article id="slide8"><h3><a href="../index.html#8" aria-label="슬라이드 8장 열기">08 ↗</a>의도 공학은 세 문장으로 시작합니다</h3><p>행사 장소가 바뀌었습니다. “문자 발송 기능을 만들어 줘”라고 요청하면 전화번호를 어디에 저장할지부터 고민하게 됩니다. <a href="https://intent.roboco.io/">로보코의 의도 공학</a>에서는 먼저 사람이 목적과 필요한 결과, 넘지 말아야 할 경계를 적습니다.</p>
 <ul>
-<li><strong>왜</strong>　장소가 바뀌면 참가자가 헛걸음하지 않도록 알려야 합니다.</li>
-<li><strong>무엇을</strong>　참가자가 변경 공지를 확인하고 운영진에게 질문할 수 있어야 합니다.</li>
-<li><strong>어디까지</strong>　밋업 운영 서비스에 참가자의 개인정보를 저장하지 않습니다.</li>
+<li><strong>Why</strong>　장소가 바뀌어도 참가자가 헛걸음하지 않게 한다.</li>
+<li><strong>What</strong>　참가자는 출발 전에 변경 공지를 확인하고 운영진에게 질문할 수 있다.</li>
+<li><strong>Not</strong>　밋업 운영 서비스는 참가자의 개인정보를 저장하지 않는다.</li>
 </ul>
-<blockquote>
-<p>밋업 운영 서비스를 만들고 싶어. 참가자의 개인정보를 저장하지 않고도 장소 변경을 알리고 질문을 받을 방법이 있을까?</p>
-</blockquote>
-<p><strong>공지 페이지</strong>에 장소를 올려 두면 참가자의 연락처 없이도 누구나 변경 사항을 확인할 수 있습니다. 다만 출발 전 페이지를 열지 않은 사람에게는 소식이 닿지 않습니다. <strong>기존 모임 채널</strong>에 공지를 보내고 그곳에서 질문을 받으면, 새 서비스에 참가자 명단을 복사하지 않고도 채널에 가입한 사람에게 소식을 전할 수 있습니다.</p>
-<p>두 방법을 함께 쓸 수도 있습니다. 새 서비스에는 장소와 일정만 게시하고, 기존 채널에는 공지 링크를 공유하는 방식입니다. 이때 새 서비스의 접속 기록과 기존 채널이 보관하는 계정·질문 내용은 구분해서 살펴야 합니다. 연락처를 입력하는 칸이 없어도 기록에 개인정보가 남을 수 있기 때문입니다.</p>
-<p>다음 사례에서는 기존 신청 시스템으로 돌아가, 명단을 처리하기 전에 어떤 조건을 더 물어봐야 하는지 살펴봅니다.</p>
+<figure class="sketch"><div class="paper"><svg role="img" aria-label="초록색 화살표는 배운 점을 반영해 세 문장을 다시 쓰는 경로입니다. 주황색 선은 어느 단계에서든 새 서비스 개발을 끝낼 수 있다는 뜻입니다." xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 381" data-sketch="true" stroke-linecap="round" stroke-linejoin="round" font-family="Gaegu,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-weight="700" text-anchor="middle" letter-spacing="0">
+<path d="M28 189Q78 176 146 188" transform="translate(0 0)" fill="none" stroke="#162e42" stroke-width="5" data-wait="0"></path>
+<path d="M85 181Q89 139 79 121" transform="translate(0 0)" fill="none" stroke="#162e42" stroke-width="5" data-wait="0"></path>
+<path d="M82 148Q47 160 36 112Q78 109 82 148" transform="translate(0 0)" fill="none" stroke="#162e42" stroke-width="5" data-wait="0"></path>
+<path d="M84 134Q90 82 142 87Q136 135 84 134" transform="translate(0 0)" fill="none" stroke="#162e42" stroke-width="5" data-wait="0"></path>
+<path d="M102 118L125 98L117 116" transform="translate(0 0)" fill="none" stroke="#007c73" stroke-width="7" data-wait="0"></path>
+<path d="M54 126L70 139" transform="translate(0 0)" fill="none" stroke="#007c73" stroke-width="7" data-wait="0"></path>
+<text x="85" y="229" font-size="31" fill="#162e42" data-wait="0">아이디어</text>
+<text x="85" y="263" font-size="25" fill="#007c73" data-wait="0">사람</text>
+<path d="M0 0Q35 -5 69 0" transform="translate(159 140)" fill="none" stroke="#007c73" stroke-width="5" data-wait="0"></path>
+<path d="M53 -14L70 0L55 12" transform="translate(159 140)" fill="none" stroke="#007c73" stroke-width="5" data-wait="0"></path>
+<path d="M258 158C214 103 296 65 324 115C352 162 281 194 258 158" transform="translate(0 0)" fill="none" stroke="#162e42" stroke-width="6" data-wait="0"></path>
+<path d="M319 161L356 192L367 178L329 148" transform="translate(0 0)" fill="none" stroke="#162e42" stroke-width="6" data-wait="0"></path>
+<path d="M271 122C272 101 313 110 296 128L290 136" transform="translate(0 0)" fill="none" stroke="#007c73" stroke-width="5" data-wait="0"></path>
+<path d="M290 147l1 1" transform="translate(0 0)" fill="none" stroke="#007c73" stroke-width="5" data-wait="0"></path>
+<path d="M256 95Q328 43 372 122" transform="translate(0 0)" fill="none" stroke="#ffbc19" stroke-width="5" data-wait="0"></path>
+<path d="M353 112L374 125L378 102" transform="translate(0 0)" fill="none" stroke="#ffbc19" stroke-width="5" data-wait="0"></path>
+<text x="303" y="229" font-size="31" fill="#162e42" data-wait="0">탐구·수정</text>
+<text x="303" y="263" font-size="25" fill="#007c73" data-wait="0">인터뷰·실험</text>
+<path d="M0 0Q35 -5 69 0" transform="translate(395 140)" fill="none" stroke="#007c73" stroke-width="5" data-wait="0"></path>
+<path d="M53 -14L70 0L55 12" transform="translate(395 140)" fill="none" stroke="#007c73" stroke-width="5" data-wait="0"></path>
+<path d="M509 90L569 86L577 188L484 193L479 113L509 90L509 114L481 115" transform="translate(0 0)" fill="none" stroke="#162e42" stroke-width="5" data-wait="0"></path>
+<path d="M522 126L555 124" transform="translate(0 0)" fill="none" stroke="#162e42" stroke-width="5" data-wait="0"></path>
+<path d="M525 153L559 151" transform="translate(0 0)" fill="none" stroke="#162e42" stroke-width="5" data-wait="0"></path>
+<path d="M525 177L558 175" transform="translate(0 0)" fill="none" stroke="#162e42" stroke-width="5" data-wait="0"></path>
+<path d="M490 125l8 7 12 -15" transform="translate(0 0)" fill="none" stroke="#007c73" stroke-width="5" data-wait="0"></path>
+<path d="M493 149l7 8 13 -15" transform="translate(0 0)" fill="none" stroke="#007c73" stroke-width="5" data-wait="0"></path>
+<path d="M496 174l7 7 12 -16" transform="translate(0 0)" fill="none" stroke="#007c73" stroke-width="5" data-wait="0"></path>
+<text x="529" y="229" font-size="31" fill="#162e42" data-wait="0">의도 확정</text>
+<text x="529" y="263" font-size="25" fill="#007c73" data-wait="0">사람</text>
+<path d="M0 0Q35 -5 69 0" transform="translate(603 140)" fill="none" stroke="#007c73" stroke-width="5" data-wait="0"></path>
+<path d="M53 -14L70 0L55 12" transform="translate(603 140)" fill="none" stroke="#007c73" stroke-width="5" data-wait="0"></path>
+<path d="M722 105Q726 91 749 92L802 91Q830 87 830 114L833 166Q834 184 810 185L741 187Q719 185 721 162L722 105" transform="translate(0 0)" fill="none" stroke="#162e42" stroke-width="5" data-wait="0"></path>
+<path d="M775 91L775 74" transform="translate(0 0)" fill="none" stroke="#162e42" stroke-width="5" data-wait="0"></path>
+<path d="M775 74a8 8 0 1 1 1 0" transform="translate(0 0)" fill="none" stroke="#162e42" stroke-width="5" data-wait="0"></path>
+<path d="M720 115L708 117L709 153L720 154" transform="translate(0 0)" fill="none" stroke="#162e42" stroke-width="5" data-wait="0"></path>
+<path d="M831 114L846 114L848 152L834 151" transform="translate(0 0)" fill="none" stroke="#162e42" stroke-width="5" data-wait="0"></path>
+<path d="M752 122l0 11" transform="translate(0 0)" fill="none" stroke="#162e42" stroke-width="8" data-wait="0"></path>
+<path d="M801 121l0 12" transform="translate(0 0)" fill="none" stroke="#162e42" stroke-width="8" data-wait="0"></path>
+<path d="M758 154Q774 176 797 153" transform="translate(0 0)" fill="none" stroke="#007c73" stroke-width="5" data-wait="0"></path>
+<path d="M735 113l13 -10" transform="translate(0 0)" fill="none" stroke="#ffbc19" stroke-width="6" data-wait="0"></path>
+<path d="M807 173l13 -14" transform="translate(0 0)" fill="none" stroke="#ffbc19" stroke-width="6" data-wait="0"></path>
+<text x="777" y="229" font-size="33" fill="#162e42" data-wait="0">AI</text>
+<text x="777" y="263" font-size="25" fill="#007c73" data-wait="0">명세·구현·검증·배포</text>
+<path d="M0 0Q35 -5 69 0" transform="translate(883 140)" fill="none" stroke="#007c73" stroke-width="5" data-wait="0"></path>
+<path d="M53 -14L70 0L55 12" transform="translate(883 140)" fill="none" stroke="#007c73" stroke-width="5" data-wait="0"></path>
+<path d="M991 123C979 73 1073 68 1065 124" transform="translate(0 0)" fill="none" stroke="#162e42" stroke-width="5" data-wait="0"></path>
+<path d="M992 116Q1016 116 1033 98Q1046 117 1066 114" transform="translate(0 0)" fill="none" stroke="#162e42" stroke-width="5" data-wait="0"></path>
+<path d="M992 124Q975 120 987 139L995 139Q1024 179 1061 138Q1078 134 1066 122" transform="translate(0 0)" fill="none" stroke="#162e42" stroke-width="5" data-wait="0"></path>
+<path d="M1010 156Q976 160 970 190" transform="translate(0 0)" fill="none" stroke="#162e42" stroke-width="5" data-wait="0"></path>
+<path d="M1041 156Q1083 158 1086 190" transform="translate(0 0)" fill="none" stroke="#162e42" stroke-width="5" data-wait="0"></path>
+<path d="M1012 122l0 4" transform="translate(0 0)" fill="none" stroke="#162e42" stroke-width="4" data-wait="0"></path>
+<path d="M1044 122l0 4" transform="translate(0 0)" fill="none" stroke="#162e42" stroke-width="4" data-wait="0"></path>
+<path d="M1019 138q8 9 19 -2" transform="translate(0 0)" fill="none" stroke="#162e42" stroke-width="4" data-wait="0"></path>
+<path d="M1009 168l17 17 18 -17" transform="translate(0 0)" fill="none" stroke="#007c73" stroke-width="6" data-wait="0"></path>
+<text x="1028" y="229" font-size="31" fill="#162e42" data-wait="0">결과 판단</text>
+<text x="1028" y="263" font-size="25" fill="#007c73" data-wait="0">사람</text>
+<path d="M1028 70Q1035 25 967 27Q853 24 761 27" transform="translate(0 0)" fill="none" stroke="#007c73" stroke-width="5" data-wait="230"></path>
+<path d="M570 27Q505 25 344 29Q295 28 296 62" transform="translate(0 0)" fill="none" stroke="#007c73" stroke-width="5" data-wait="0"></path>
+<path d="M279 47L296 65L312 46" transform="translate(0 0)" fill="none" stroke="#007c73" stroke-width="5" data-wait="0"></path>
+<text x="665" y="36" font-size="27" fill="#007c73" data-wait="0">세 문장 다시 쓰기</text>
+<path d="M0 0l0 23" transform="translate(85 278)" fill="none" stroke="#c64c29" stroke-width="4" data-wait="340"></path>
+<path d="M0 0l0 23" transform="translate(303 278)" fill="none" stroke="#c64c29" stroke-width="4" data-wait="0"></path>
+<path d="M0 0l0 23" transform="translate(529 278)" fill="none" stroke="#c64c29" stroke-width="4" data-wait="0"></path>
+<path d="M0 0l0 23" transform="translate(777 278)" fill="none" stroke="#c64c29" stroke-width="4" data-wait="0"></path>
+<path d="M0 0l0 23" transform="translate(1028 278)" fill="none" stroke="#c64c29" stroke-width="4" data-wait="0"></path>
+<path d="M85 299Q540 305 1028 299" transform="translate(0 0)" fill="none" stroke="#c64c29" stroke-width="4" data-wait="0"></path>
+<path d="M559 302L559 326" transform="translate(0 0)" fill="none" stroke="#c64c29" stroke-width="4" data-wait="0"></path>
+<path d="M547 315L559 327L572 314" transform="translate(0 0)" fill="none" stroke="#c64c29" stroke-width="4" data-wait="0"></path>
+<text x="559" y="362" font-size="31" fill="#c64c29" data-wait="0">Drop  ·  어느 단계에서든 종료</text>
+</svg></div><figcaption>초록색 화살표는 배운 점을 반영해 세 문장을 다시 쓰는 경로입니다. 주황색 선은 어느 단계에서든 새 서비스 개발을 끝낼 수 있다는 뜻입니다.</figcaption></figure>
+
+<p><strong>아이디어에서 탐구로.</strong> 처음에는 “참가자가 헛걸음하지 않게 하자”는 생각만 있습니다. 참가자에게 물어보니 행사장 입구에서 공지를 보는 건 너무 늦고, 출발 전에 확인할 수 있어야 한다고 합니다. 그래서 What에 ‘출발 전에’라는 조건을 넣습니다. 인터뷰와 작은 실험을 반복하며 세 문장을 고쳐 쓰다 보면 필요한 결과가 점점 분명해집니다.</p>
+<p><strong>의도 확정에서 결과 판단으로.</strong> 사람이 세 문장을 확정하면 AI는 무엇을 만들고 어떻게 확인할지 명세로 풀어 씁니다. 명세에 따라 구현하고 검증한 뒤 승인된 범위에서 배포합니다. 사람은 실제로 참가자가 출발 전에 장소를 알았는지 살핍니다. 공지 페이지를 열어 보지 못한 사람이 많다면 ‘참가자가 스스로 찾아보지 않아도 변경을 알 수 있다’고 What을 고쳐 쓸 수 있습니다.</p>
+<p><strong>언제든 그만둘 수 있습니다.</strong> 기존 모임 채널에서 이미 공지도 받고 질문도 할 수 있다면 새 서비스를 만드는 일을 끝낼 수 있습니다. 이를 <strong>Drop</strong>이라고 부릅니다. 인터뷰 직후에도, 배포한 결과를 검토한 뒤에도 내릴 수 있는 결정입니다. 기존 채널의 정보 보관 방식과 새 서비스에 적용할 조건은 구분해서 확인하고, 개발을 종료한 이유는 기록으로 남깁니다.</p>
+<p>다음 사례에서는 기존 신청 명단을 처리할 때 어떤 질문으로 빠진 조건을 찾는지 살펴봅니다.</p>
 </article><article id="slide9"><h3><a href="../index.html#9" aria-label="슬라이드 9장 열기">09 ↗</a>심층 인터뷰에서는 질문하는 쪽을 바꿉니다</h3><p>평소 하던 업무일수록 예외를 말로 설명하기 어렵습니다. 직접 명단을 볼 때는 빈칸을 발견하면 자연스럽게 옆에 표시해 두었으니까요. AI가 한 번에 하나씩 물으면 이렇게 생략한 판단이 드러납니다.</p>
 <figure class="sketch"><div class="paper"><svg role="img" aria-label="질문을 하나씩 받아야 앞선 답에 맞춰 다음 질문을 좁힐 수 있습니다." xmlns="http://www.w3.org/2000/svg" viewBox="0 0 524 540" data-sketch="true" stroke-linecap="round" stroke-linejoin="round" font-family="Gaegu,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-weight="700" text-anchor="middle" letter-spacing="0">
 <path d="M12 59Q12 42 36 42L153 39Q180 40 178 64L181 139Q179 157 153 158L36 161Q10 161 12 136L12 59" transform="translate(36 284)" fill="none" stroke="#162e42" stroke-width="6" data-wait="0"></path>
@@ -896,7 +965,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </tbody>
 </table>
 <p><a href="https://roboco.io/posts/vibe-coding-documentation/">로보코의 문서 관리 글</a>에서는 계속 갱신할 문서와 한 번 쓰고 역할을 다한 기록을 구분합니다. 다음 담당자가 알고 싶은 것은 지난 회의의 모든 발언보다 <strong>현재 어떤 기준이 유효한가</strong>입니다. 미정인 내용을 따로 두면 추측이 결정으로 굳어지는 일도 피할 수 있습니다.</p>
-</article><details class="notes"><summary>발표자 노트 원문 · 5–10장</summary><p><a href="../index.html#5">05장 · 04:15–05:15</a><br>에이전트는 파일을 읽거나 명령을 실행할 수 있는 AI입니다. 스킬은 특정 일을 수행하는 방법을 담은 지침 묶음입니다. 제품과 설정에 따라 사용할 수 있는 기능이 다릅니다. 처음에는 기능 이름을 몰라도 됩니다. 어떤 상황에서 쓰는지, 첫 문장을 어떻게 말하면 되는지 함께 물어보세요. 예를 들어 파일 비교라는 기능을 소개받았다면, 행사 명단이 어제와 어떻게 달라졌는지 궁금할 때 쓰는 기능이라고 이해할 수 있습니다.</p><p><a href="../index.html#6">06장 · 05:15–06:15</a><br>밋업 개설부터 현장 출입 등록까지 한꺼번에 자동화하려고 하면 어디서 시작할지 막막합니다. 가장 많은 시간을 쓰는 단계와 실수가 잦은 단계를 물어보면 우선순위가 달라질 수 있습니다. 다섯 질문을 한꺼번에 쓸 필요는 없습니다. 오늘은 신청 명단에서 같은 사람이 두 번 보이는 문제부터 살펴보겠습니다.</p><p><a href="../index.html#7">07장 · 06:15–07:30</a><br>“명단에서 중복 신청을 제거하고 싶어.” 여기서 이름이 같으면 중복일까요? 두 김민지 씨의 이메일 주소는 다릅니다. 이름이 같은 행을 지워 달라고 하면 한 사람이 빠집니다. 원래 문제 X를 생략하고 떠올린 해법 Y만 묻는 상황을 XY 문제라고 합니다. 실제 목적이 같은 안내를 두 번 보내지 않는 것이라면, 원본을 지우지 않고도 해결할 수 있습니다.</p><p><a href="../index.html#8">08장 · 07:30–08:30</a><br>신청 명단은 기존 신청 시스템에 그대로 두고, 새 밋업 운영 서비스에서 장소 변경을 알리는 상황입니다. 참가자가 직접 공지 페이지를 찾아보게 하면 연락처가 필요 없지만, 출발 전에 공지를 못 볼 수 있습니다. 기존 모임 채널을 통해 알림을 보내고 질문을 받으면 새 서비스로 명단을 복사할 필요가 없습니다. 다만 기존 채널이 어떤 정보를 보관하는지는 따로 확인해야 합니다. 새 서비스의 접속 기록이나 질문 내용에도 개인정보가 남을 수 있습니다. 이렇게 왜 필요한지, 무엇을 할 수 있어야 하는지, 무엇을 하지 않을지를 먼저 밝히는 것이 의도 공학입니다. 다음에는 기존 신청 명단을 처리할 때 빠진 조건을 인터뷰로 찾아보겠습니다.</p><p><a href="../index.html#9">09장 · 08:30–09:30</a><br>심층 인터뷰는 빠진 조건을 찾는 대화입니다. 질문이 너무 많아지면 답에 따라 결과가 바뀌는 질문 세 개만 먼저 받으세요. 미정인 항목은 AI가 임의로 채우지 않게 합니다.</p><p><a href="../index.html#10">10장 · 09:30–10:30</a><br>이 발표도 아이디어를 적은 마크다운 파일에서 시작했습니다. 파일 이름은 자유입니다. 다음 대화에서는 이 문서를 읽고 미정 항목을 먼저 질문하라고 요청합니다. 완료 조건은 나중에 자동 검사로 옮깁니다.</p></details></section><section id="part3"><div class="line"><span>제3부</span><a href="../index.html#11">슬라이드 11–13장 ↗</a></div><h2 id="ai가-일하는-환경은-누가-정할까요">AI가 일하는 환경은 누가 정할까요?</h2>
+</article><details class="notes"><summary>발표자 노트 원문 · 5–10장</summary><p><a href="../index.html#5">05장 · 04:15–05:15</a><br>에이전트는 파일을 읽거나 명령을 실행할 수 있는 AI입니다. 스킬은 특정 일을 수행하는 방법을 담은 지침 묶음입니다. 제품과 설정에 따라 사용할 수 있는 기능이 다릅니다. 처음에는 기능 이름을 몰라도 됩니다. 어떤 상황에서 쓰는지, 첫 문장을 어떻게 말하면 되는지 함께 물어보세요. 예를 들어 파일 비교라는 기능을 소개받았다면, 행사 명단이 어제와 어떻게 달라졌는지 궁금할 때 쓰는 기능이라고 이해할 수 있습니다.</p><p><a href="../index.html#6">06장 · 05:15–06:15</a><br>밋업 개설부터 현장 출입 등록까지 한꺼번에 자동화하려고 하면 어디서 시작할지 막막합니다. 가장 많은 시간을 쓰는 단계와 실수가 잦은 단계를 물어보면 우선순위가 달라질 수 있습니다. 다섯 질문을 한꺼번에 쓸 필요는 없습니다. 오늘은 신청 명단에서 같은 사람이 두 번 보이는 문제부터 살펴보겠습니다.</p><p><a href="../index.html#7">07장 · 06:15–07:30</a><br>“명단에서 중복 신청을 제거하고 싶어.” 여기서 이름이 같으면 중복일까요? 두 김민지 씨의 이메일 주소는 다릅니다. 이름이 같은 행을 지워 달라고 하면 한 사람이 빠집니다. 원래 문제 X를 생략하고 떠올린 해법 Y만 묻는 상황을 XY 문제라고 합니다. 실제 목적이 같은 안내를 두 번 보내지 않는 것이라면, 원본을 지우지 않고도 해결할 수 있습니다.</p><p><a href="../index.html#8">08장 · 07:30–08:30</a><br>처음에는 참가자가 헛걸음하지 않길 바란다는 생각만 있을 수 있습니다. 인터뷰를 해 보니 출발 전에 장소를 확인하고 운영진에게 물을 수 있어야 한다는 점이 드러납니다. 개인정보를 저장하지 않는다는 조건까지 세 문장에 반영합니다. 의도가 분명해지면 AI가 명세를 작성하고 구현과 검증, 배포를 맡습니다. 사람은 결과를 보고 배운 점을 세 문장에 다시 반영합니다. 이때 어느 단계에서든 그만둘 수 있습니다. 기존 모임 채널만으로 공지와 질문이 모두 해결된다면 새 서비스를 만들 필요가 없겠죠. 이것이 Drop입니다. 그 이유를 남겨 두면 나중에 같은 결정을 되풀이하지 않아도 됩니다.</p><p><a href="../index.html#9">09장 · 08:30–09:30</a><br>심층 인터뷰는 빠진 조건을 찾는 대화입니다. 질문이 너무 많아지면 답에 따라 결과가 바뀌는 질문 세 개만 먼저 받으세요. 미정인 항목은 AI가 임의로 채우지 않게 합니다.</p><p><a href="../index.html#10">10장 · 09:30–10:30</a><br>이 발표도 아이디어를 적은 마크다운 파일에서 시작했습니다. 파일 이름은 자유입니다. 다음 대화에서는 이 문서를 읽고 미정 항목을 먼저 질문하라고 요청합니다. 완료 조건은 나중에 자동 검사로 옮깁니다.</p></details></section><section id="part3"><div class="line"><span>제3부</span><a href="../index.html#11">슬라이드 11–13장 ↗</a></div><h2 id="ai가-일하는-환경은-누가-정할까요">AI가 일하는 환경은 누가 정할까요?</h2>
 <article id="slide11"><h3><a href="../index.html#11" aria-label="슬라이드 11장 열기">11 ↗</a>하네스는 AI의 작업 환경입니다</h3><p>행사 진행을 도와줄 사람에게 안내문 작성을 맡긴다고 합시다. 업무 설명서와 신청자 명단, 초안을 저장할 폴더를 건넵니다. 발송 계정의 비밀번호까지 알려 줄 필요는 없습니다. 완성된 초안을 무엇과 대조할지도 정해 둡니다.</p>
 <figure class="sketch"><div class="paper"><svg role="img" aria-label="같은 AI라도 어떤 지침과 도구, 권한과 검사를 갖추었는지에 따라 할 수 있는 일이 달라집니다." xmlns="http://www.w3.org/2000/svg" viewBox="0 0 524 540" data-sketch="true" stroke-linecap="round" stroke-linejoin="round" font-family="Gaegu,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-weight="700" text-anchor="middle" letter-spacing="0">
 <path d="M12 59Q12 42 36 42L153 39Q180 40 178 64L181 139Q179 157 153 158L36 161Q10 161 12 136L12 59" transform="translate(166 184)" fill="none" stroke="#162e42" stroke-width="6" data-wait="0"></path>

@@ -49,7 +49,11 @@ style: |
   section h1,section h2,section.pattern h2 {font-family:Gaegu,"Apple SD Gothic Neo",sans-serif;font-weight:700;letter-spacing:-.045em;line-height:1.08}
   section h1 {font-size:84px}
   section h2,section.pattern h2 {font-size:56px}
-  section.pattern.intent h2 {font-size:48px}
+  section.pattern.intent {padding-top:33px}
+  section.pattern.intent h2 {margin:0 0 16px}
+  section.pattern.intent > p {font-size:30px;line-height:1.4;margin:6px 0}
+  section.pattern.intent strong {display:inline-block;width:110px;font-family:Gaegu,sans-serif;font-size:36px;line-height:1}
+  section.pattern.intent img,section.pattern.intent .drawing {top:278px;left:76px;width:1128px;height:372px}
   section.ink p {font-family:Gaegu,"Apple SD Gothic Neo",sans-serif;font-weight:700;font-size:34px;line-height:1.2;letter-spacing:-.025em}
 
   section.pattern.batch {padding-top:36px}
@@ -176,19 +180,17 @@ style: |
 ---
 <!-- _class: pattern intent -->
 <!-- _footer: "[로보코 · Intent Engineering](https://intent.roboco.io/)" -->
-## 개인정보를 보관하지 않고도 참가자와 소통할 수 있을까?
+## 의도 공학은 세 문장으로 시작합니다
 
-**왜**　장소가 바뀌면 참가자가 헛걸음하지 않도록 알려야 합니다.
+**Why** 장소가 바뀌어도 참가자가 헛걸음하지 않게 한다.
 
-**무엇을**　참가자가 변경 공지를 확인하고 운영진에게 질문할 수 있어야 합니다.
+**What** 참가자는 출발 전에 변경 공지를 확인하고 운영진에게 질문할 수 있다.
 
-**어디까지**　밋업 운영 서비스에 참가자의 개인정보를 저장하지 않습니다.
+**Not** 밋업 운영 서비스는 참가자의 개인정보를 저장하지 않는다.
 
-*의도 공학*　해결 방법을 정하기 전에 목적과 결과, 지켜야 할 조건을 정합니다.
+![사람이 의도를 탐구하고 확정하면 AI가 명세 작성부터 배포까지 진행한다. 사람은 결과를 보고 의도를 고쳐 쓰며, 어느 단계에서든 종료할 수 있다.](assets/art/intent.svg)
 
-> 밋업 운영 서비스를 만들고 싶어. 참가자의 개인정보를 저장하지 않고도<br>장소 변경을 알리고 질문을 받을 방법이 있을까?
-
-<!-- 07:30–08:30 | 신청 명단은 기존 신청 시스템에 그대로 두고, 새 밋업 운영 서비스에서 장소 변경을 알리는 상황입니다. 참가자가 직접 공지 페이지를 찾아보게 하면 연락처가 필요 없지만, 출발 전에 공지를 못 볼 수 있습니다. 기존 모임 채널을 통해 알림을 보내고 질문을 받으면 새 서비스로 명단을 복사할 필요가 없습니다. 다만 기존 채널이 어떤 정보를 보관하는지는 따로 확인해야 합니다. 새 서비스의 접속 기록이나 질문 내용에도 개인정보가 남을 수 있습니다. 이렇게 왜 필요한지, 무엇을 할 수 있어야 하는지, 무엇을 하지 않을지를 먼저 밝히는 것이 의도 공학입니다. 다음에는 기존 신청 명단을 처리할 때 빠진 조건을 인터뷰로 찾아보겠습니다. -->
+<!-- 07:30–08:30 | 처음에는 참가자가 헛걸음하지 않길 바란다는 생각만 있을 수 있습니다. 인터뷰를 해 보니 출발 전에 장소를 확인하고 운영진에게 물을 수 있어야 한다는 점이 드러납니다. 개인정보를 저장하지 않는다는 조건까지 세 문장에 반영합니다. 의도가 분명해지면 AI가 명세를 작성하고 구현과 검증, 배포를 맡습니다. 사람은 결과를 보고 배운 점을 세 문장에 다시 반영합니다. 이때 어느 단계에서든 그만둘 수 있습니다. 기존 모임 채널만으로 공지와 질문이 모두 해결된다면 새 서비스를 만들 필요가 없겠죠. 이것이 Drop입니다. 그 이유를 남겨 두면 나중에 같은 결정을 되풀이하지 않아도 됩니다. -->
 
 ---
 <!-- _class: pattern -->
