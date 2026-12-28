@@ -1,0 +1,208 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>그래픽 레코딩 시안 · AMC</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#132c3e;color:#fffaf0;font:16px "Apple SD Gothic Neo","Malgun Gothic",sans-serif;height:100dvh;display:grid;place-content:center;gap:14px}
+main{width:min(100vw,calc((100dvh - 118px)*16/9));aspect-ratio:16/9;overflow:hidden;background:#fffaf0}
+section{background:#fffaf0;position:relative;width:1280px;height:720px;transform-origin:0 0;display:flex;flex-direction:column;justify-content:center;padding:0 80px;color:#162e42;font-size:32px;line-height:1.54;letter-spacing:-.035em}
+h1{font-size:54px;letter-spacing:-.055em;line-height:1.24;margin:0 0 26px}p{margin:12px 0}strong{color:#007366}em{color:#c04521;font-style:normal;font-weight:700}
+figure{position:absolute;right:56px;top:78px;width:524px;margin:0}svg,img{width:100%;display:block}figure{mix-blend-mode:multiply}svg{overflow:visible}svg text{font-weight:700;fill:#162e42;text-anchor:middle}footer{position:absolute;right:36px;bottom:22px;font-size:19px}
+.wide{justify-content:flex-start;padding-top:50px}.wide h1{margin-bottom:0}.wide figure{left:80px;top:181px;width:1120px}.wide p:last-of-type{position:absolute;bottom:40px;font-size:28px}
+nav{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap}
+button{color:inherit;background:transparent;border:1px solid #77939f;padding:9px 16px;border-radius:24px;font:inherit;cursor:pointer}
+button[aria-pressed=true]{background:#72e5be;color:#122f3d;border-color:transparent;font-weight:bold}button:hover{border-color:white}
+@media(max-width:700px){button{font-size:13px;padding:7px 10px}nav{max-width:100vw}}
+</style>
+<main><section></section></main>
+<nav aria-label="시안 선택"><button>02　수비드</button><button>07　동명이인</button><button>12　정책 순환</button><button id="compare">이전 시안</button><button id="pause">일시 정지</button><input aria-label="그리기 진행 시간" type="range" min="0" max="1000" value="0" style="accent-color:#72e5be"><button id="replay">↻ 다시 그리기</button></nav>
+<script>
+const slides=[
+[2,'cook','“수비드로 해 주세요”','재료를 봉투에 넣고 공기를 뺍니다.<br>물을 60도로 유지하면서<br>오랫동안 익힙니다.','이 과정을 아는 사람끼리는<br><strong>한 단어로 조리법을 공유합니다.</strong>'],
+[7,'people','엑셀의 중복 행을 지워 줘','<em>Y　요청한 방법</em><br>이름이 같은 행을 지운다.','<strong>X　실제 목적</strong><br>밋업 안내를 한 사람에게 한 번만 보낸다.<p>동명이인은 어떻게 될까요?</p>'],
+[12,'policy','반복 업무를 자동화하는 세 단계','“이 업무의 판단 기준과 예외를 정책 초안으로 써 줘.”','<strong>정책 기반 개발</strong>　실행 기록을 보고 규칙과 작업 환경을 함께 고칩니다.']]
+const section=document.querySelector('section'),buttons=[...document.querySelectorAll('button')]
+let index=Math.max(0,slides.findIndex(s=>s[0]===+location.hash.slice(1))),old=false
+// Every M is a pen lift. The paths are sampled once, with pressure and hand drift.
+const navy='#162e42', sea='#007c73', yellow='#ffbc19', orange='#d15631'
+let strokes,ctx,duration,clock,playing,frame,seed
+function random(){seed=(seed*16807)%2147483647;return seed/2147483647}
+function pen(d,w=5,c=navy,ox=0,oy=0){
+ for(const part of d.split('M').slice(1)){
+  const curve=document.createElementNS('http://www.w3.org/2000/svg','path')
+  curve.setAttribute('d','M'+part)
+  const len=curve.getTotalLength(), count=Math.ceil(len/1.7)
+  const pts=[], phase=random()*6, thickness=w*(.88+.22*random())
+  for(let j=0;j<=count;j++){
+   const t=j/count, s=t*len, p=curve.getPointAtLength(s)
+   const drift=Math.min(1,len/40)
+   const x=p.x+ox+drift*(.7*Math.sin(s/9+phase)+.28*Math.sin(s/3+phase))
+   const y=p.y+oy+drift*(.84*Math.cos(s/12+phase)+.26*Math.cos(s/4+phase))
+   const pressure=(.82+.19*Math.sin(s/26+phase)+.09*random())*(.56+.44*Math.min(1,t*8,(1-t)*9))
+   pts.push({x,y,w:thickness*pressure})
+  }
+  const ms=(36+len*.85)*(.86+random()*.26)
+  strokes.push({start:duration,ms,pts,c})
+  duration+=ms+24
+ }
+}
+function label(x,y,text,size=25,c=navy){
+ strokes.push({start:duration,ms:160,x,y,text,size,c})
+ duration+=230
+}
+function cook(){
+ // Pot, rim, handles and the rippling water
+ pen('M52 258Q48 340 67 449Q70 473 104 479Q271 506 423 470Q450 464 451 443L467 249',7)
+ pen('M350 208C237 198 25 211 45 252C60 288 438 292 471 248Q485 232 438 220',6)
+ pen('M49 292Q-19 277 21 333L55 350M466 285Q533 262 503 312L458 341',6)
+ pen('M72 308Q114 290 152 306T233 304T317 305T382 303T449 304',5,sea)
+ pen('M83 321Q108 310 136 320M86 333L118 330M331 322L357 318M355 449L426 432M305 464L396 451M98 450L158 465',12,sea)
+ // Sealed bag
+ pen('M125 244L289 223M121 252L293 231M127 256L159 447L346 423L295 234',4)
+ pen('M140 266L154 319M157 419L166 437L218 431M302 286L317 345',2.7)
+ pen('M182 391C163 356 212 342 242 329C298 299 334 361 282 394Q206 444 182 391',5)
+ pen('M196 372Q250 338 277 344L192 389L294 350L207 404L293 369L232 407L276 382',11,orange)
+ pen('M215 387L272 334M233 370l-2 -17M246 356l15 1M254 350l-3 -11',4,sea)
+ // Immersion circulator and pen-written temperature
+ pen('M365 271L371 136Q375 106 413 115Q446 120 439 150L419 276M377 279L373 396Q390 411 404 396L413 278',6)
+ pen('M416 144C399 128 373 154 389 170C411 187 435 153 415 144M404 156l11 -11M381 228L422 230M388 351l-2 26M397 355l-2 21',4)
+ pen('M381 194L425 190L380 208L425 201L380 221L421 214',9,yellow)
+ pen('M341 40C302 56 307 103 330 91C348 78 330 58 314 74M369 42C350 46 342 101 365 93C385 87 391 35 369 42M398 40c-13 1 -11 19 0 15c10 -3 9 -16 0 -15M457 47C416 21 399 107 451 87',6,sea)
+ pen('M309 105Q397 98 465 102',8,yellow)
+ pen('M107 179C61 123 140 120 106 70M192 166C142 123 229 95 183 40M255 166C218 131 286 102 248 81',4,sea)
+ pen('M92 394a9 9 0 1 1 1 0M119 370a6 7 0 1 0 1 0M341 361a7 7 0 1 1 1 0M439 334a5 5 0 1 0 1 0',3,sea)
+}
+function people(){
+ for(const right of [false,true]){
+  const x=right?271:8
+  const draw=(d,w=5,c=navy)=>pen(d,w,c,x,20)
+  if(right){
+   draw('M85 85C34 31 154 -4 157 64L148 87M87 65Q87 21 131 34M122 69Q153 53 135 33',6)
+   draw('M42 179C-2 47 229 32 195 182M43 163Q112 148 122 103Q153 158 189 152',6)
+   draw('M63 126Q73 97 111 92M151 95Q178 105 184 125',4)
+  }else{
+   draw('M42 230Q-1 211 28 142C39 50 189 38 207 145Q243 236 182 237M46 159Q101 135 109 103L102 142Q136 127 143 98Q150 145 186 151',6)
+   draw('M33 179L44 130L42 203L31 218M186 119L203 215L196 182L189 219',7)
+  }
+  draw('M48 159C19 140 18 205 52 196C71 264 177 252 184 194C218 201 208 142 184 159',5.7)
+  if(!right)draw('M50 165Q74 138 104 163C112 217 41 208 50 165M107 170Q115 164 127 170M127 164Q151 140 180 161C190 208 119 215 127 164',4)
+  draw('M81 169l0 7M152 166l-1 7',8)
+  draw('M115 178l-5 11 8 2M93 207Q115 233 139 204',4)
+  draw('M66 198l5 -6M74 202l6 -8M158 192l6 -7M166 196l6 -8',4,orange)
+  draw('M94 241L88 263Q14 272 10 375L18 422M139 237L144 264Q226 268 225 393L220 421M88 264Q118 306 145 262',6)
+  draw('M39 304L192 299L197 411L43 414L39 305M40 308L117 372L193 303M45 411L94 357M144 353L193 409',5)
+  draw('M56 290L81 276L64 294L89 285M149 283L174 293M23 357L30 330M210 333L214 365M106 365l12 7 10 -12',10,right?yellow:sea)
+  label(x+116,492,'김민지',31)
+  label(x+116,527,(right?'b':'a')+'@example.org',23,sea)
+  duration+=180
+ }
+ pen('M231 494L276 489M231 511L275 505M267 475L243 526',6,orange)
+ pen('M226 90L204 55M253 77L255 30M282 87L309 52',10,yellow)
+}
+function policy(){
+ pen('M88 75L107 256L288 236L274 29L130 44L88 75L135 71L130 43',6)
+ pen('M128 98l-13 1 4 29 30 -3 -1 -13M156 100l85 -10M131 149l-10 1 3 28 30 -2 -2 -14M160 151l88 -8M134 201l-8 0 2 29 30 -3 -2 -13M165 199l76 -7',4)
+ pen('M123 107l10 9 16 -28M127 157l9 9 16 -28M133 211l9 8 17 -31',7,sea)
+ pen('M104 69l20 -19 -2 12 -10 3M165 114L222 107M168 167L218 161',8,yellow)
+ label(187,302,'① 정책 작성',28)
+ pen('M313 145Q357 127 402 141M379 120L406 141L380 156',6,sea)
+ pen('M503 86L493 23L612 19L618 83M523 43L584 40M524 61L568 60M466 86L649 80Q686 79 685 111L680 199Q679 218 645 218M531 218L451 220Q426 220 431 184L435 106Q434 83 466 86',6)
+ pen('M457 119L470 107L490 106M458 132L481 108M480 127L494 110M637 114l16 -15M650 127l18 -22',8,sea)
+ pen('M526 151L643 148M541 157L527 249L646 246L626 155M541 158L588 207L627 156M532 247L570 196M608 191L644 244',5)
+ pen('M466 157a16 16 0 1 1 1 0M465 149L467 133M446 207l62 -2M649 207l18 -3',5)
+ pen('M527 102L608 98L524 118L612 108L539 130L604 122',10,yellow)
+ label(556,302,'② 하네스로 실행',28)
+ pen('M702 141Q740 128 786 139M766 122L789 140L768 159',6,sea)
+ pen('M814 102L967 81L980 186L828 204L814 102M817 103L902 150L966 83M831 201L884 142M924 133L975 183',5)
+ pen('M864 86L869 51L1015 66L1001 164L979 161M870 52L911 88M1015 67L986 85',5)
+ pen('M977 130C897 79 845 206 934 223C997 237 1022 161 975 129M973 211L1054 267L1069 246L994 196',7)
+ pen('M929 146Q899 164 913 191M1031 124L1065 111M1046 144L1084 144M1041 168L1065 181',8,yellow)
+ label(934,302,'③ 결과 관찰',28)
+ duration+=380
+ pen('M936 325C937 391 874 373 751 375Q575 372 379 379C240 381 180 395 187 325M168 349L187 319L210 346M555 375L557 324M536 347L557 320L576 345',6,sea)
+}
+const slider=document.querySelector('input'), pause=document.querySelector('#pause')
+function render(ms){
+ clock=Math.min(duration,ms)
+ ctx.clearRect(0,0,1120,569)
+ for(const item of strokes){
+  if(item.start>clock)break
+  let t=Math.min(1,(clock-item.start)/item.ms)
+  if(item.text){
+   ctx.globalAlpha=t
+   ctx.fillStyle=item.c
+   ctx.font='bold '+item.size+'px "Apple SD Gothic Neo","Malgun Gothic",sans-serif'
+   ctx.textAlign='center'
+   ctx.fillText(item.text,item.x,item.y)
+   ctx.globalAlpha=1
+   continue
+  }
+  const pts=item.pts
+  const end=Math.floor((t-.065*Math.sin(2*Math.PI*t))*(pts.length-1))
+  ctx.strokeStyle=item.c
+  ctx.lineCap='round'
+  for(let j=1;j<=end;j++){
+   ctx.beginPath()
+   ctx.moveTo(pts[j-1].x,pts[j-1].y)
+   ctx.lineTo(pts[j].x,pts[j].y)
+   ctx.lineWidth=pts[j].w
+   ctx.stroke()
+  }
+  if(t<1&&playing){
+   ctx.fillStyle=item.c
+   ctx.beginPath()
+   ctx.arc(pts[end].x,pts[end].y,3.5,0,2*Math.PI)
+   ctx.fill()
+  }
+ }
+ slider.value=Math.round(clock/duration*1000)
+}
+function stop(){
+ cancelAnimationFrame(frame);playing=false
+ pause.textContent=clock>=duration?'재생':'계속 그리기'
+}
+function run(){
+ stop()
+ if(clock>=duration)clock=0
+ playing=true
+ pause.textContent='일시 정지'
+ const begin=performance.now()-clock
+ function tick(now){
+  render(Math.max(0,now-begin))
+  if(clock<duration)frame=requestAnimationFrame(tick)
+  else stop()
+ }
+ frame=requestAnimationFrame(tick)
+}
+function resize(){section.style.transform='scale('+section.parentElement.clientWidth/1280+')'}
+function show(i,previous=false){
+ stop()
+ index=i;old=previous
+ const [num,name,title,p,q]=slides[index]
+ const w=index===2?1120:524,h=index===2?420:569
+ section.className=index===2?'wide':''
+ section.innerHTML='<h1>'+title+'</h1><p>'+p+'</p><p>'+q+'</p><figure>'+(old?'<img alt="이전 시안" src="'+name+'.png">':'<canvas aria-label="'+title+'" width="'+w*2+'" height="'+h*2+'" style="width:100%"></canvas>')+'</figure><footer>'+num+'</footer>'
+ buttons.slice(0,3).forEach((b,j)=>b.setAttribute('aria-pressed',j===index))
+ buttons[3].textContent=old?'획 시안 보기':'이전 시안'
+ resize()
+ slider.disabled=pause.disabled=old
+ if(old)return
+ ctx=section.querySelector('canvas').getContext('2d')
+ ctx.scale(2,2)
+ strokes=[];duration=0;clock=0;seed=1618
+ ;[cook,people,policy][index]()
+ run()
+}
+buttons.slice(0,3).forEach((b,i)=>b.onclick=()=>{location.hash=slides[i][0];show(i)})
+buttons[3].onclick=()=>show(index,!old)
+buttons[5].onclick=()=>show(index)
+pause.onclick=()=>playing?stop():run()
+slider.oninput=()=>{stop();render(duration*slider.value/1000)}
+onresize=resize
+onkeydown=e=>{
+ if(e.target===slider)return
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft')buttons[(index+(e.key==='ArrowRight'?1:2))%3].click()
+ if(e.key.toLowerCase()==='r')show(index)
+ if(e.code==='Space'){e.preventDefault();pause.click()}
+}
+onhashchange=()=>{let i=slides.findIndex(s=>s[0]===+location.hash.slice(1));if(i>=0&&i!==index)show(i)}
+show(index)
+</script></html>

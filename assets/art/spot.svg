@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 524 540" data-sketch="true" stroke-linecap="round" stroke-linejoin="round" font-family="Gaegu,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-weight="700" text-anchor="middle" letter-spacing="0">
+<path d="M62 129C16 117 14 57 94 60C112 9 198 16 204 66Q260 63 246 103Q242 125 204 126L61 129" transform="translate(0 0)" fill="none" stroke="#162e42" stroke-width="6" data-wait="0"></path>
+<path d="M95 84L124 83" transform="translate(0 0)" fill="none" stroke="#007c73" stroke-width="6" data-wait="0"></path>
+<path d="M132 81L177 81" transform="translate(0 0)" fill="none" stroke="#007c73" stroke-width="6" data-wait="0"></path>
+<path d="M116 98L151 97" transform="translate(0 0)" fill="none" stroke="#007c73" stroke-width="6" data-wait="0"></path>
+<path d="M135 153L133 207" transform="translate(0 0)" fill="none" stroke="#162e42" stroke-width="5" data-wait="0"></path>
+<path d="M114 189L133 207L150 186" transform="translate(0 0)" fill="none" stroke="#162e42" stroke-width="5" data-wait="0"></path>
+<path d="M0 0L82 -3L114 30L118 148L3 152L0 0" transform="translate(29 245)" fill="none" stroke="#162e42" stroke-width="5" data-wait="0"></path>
+<path d="M81 0L79 32L110 31" transform="translate(29 245)" fill="none" stroke="#162e42" stroke-width="5" data-wait="0"></path>
+<path d="M20 49L88 47" transform="translate(29 245)" fill="none" stroke="#162e42" stroke-width="5" data-wait="0"></path>
+<path d="M21 65L64 63" transform="translate(29 245)" fill="none" stroke="#162e42" stroke-width="5" data-wait="0"></path>
+<path d="M0 0Q12 10 22 27Q44 -9 79 -37" transform="translate(50 353)" fill="none" stroke="#007c73" stroke-width="10" data-wait="0"></path>
+<path d="M0 0L82 -3L114 30L118 148L3 152L0 0" transform="translate(195 245)" fill="none" stroke="#162e42" stroke-width="5" data-wait="0"></path>
+<path d="M81 0L79 32L110 31" transform="translate(195 245)" fill="none" stroke="#162e42" stroke-width="5" data-wait="0"></path>
+<path d="M20 49L88 47" transform="translate(195 245)" fill="none" stroke="#162e42" stroke-width="5" data-wait="0"></path>
+<path d="M21 65L64 63" transform="translate(195 245)" fill="none" stroke="#162e42" stroke-width="5" data-wait="0"></path>
+<path d="M0 0Q12 10 22 27Q44 -9 79 -37" transform="translate(216 353)" fill="none" stroke="#007c73" stroke-width="10" data-wait="0"></path>
+<path d="M326 178L312 216L338 210L321 255" transform="translate(0 0)" fill="none" stroke="#c64c29" stroke-width="8" data-wait="320"></path>
+<text x="332" y="152" font-size="33" fill="#c64c29" data-wait="0">중단</text>
+<path d="M0 0L82 -3L114 30L118 148L3 152L0 0" transform="translate(364 245)" fill="none" stroke="#162e42" stroke-width="5" data-wait="0"></path>
+<path d="M81 0L79 32L110 31" transform="translate(364 245)" fill="none" stroke="#162e42" stroke-width="5" data-wait="0"></path>
+<path d="M20 49L88 47" transform="translate(364 245)" fill="none" stroke="#162e42" stroke-width="5" data-wait="0"></path>
+<path d="M21 65L64 63" transform="translate(364 245)" fill="none" stroke="#162e42" stroke-width="5" data-wait="0"></path>
+<text x="171" y="455" font-size="34" fill="#162e42" data-wait="0">저장 완료</text>
+<path d="M254 489C317 532 417 507 421 422" transform="translate(0 0)" fill="none" stroke="#007c73" stroke-width="7" data-wait="0"></path>
+<path d="M403 443L421 418L443 448" transform="translate(0 0)" fill="none" stroke="#007c73" stroke-width="7" data-wait="0"></path>
+<text x="429" y="383" font-size="31" fill="#007c73" data-wait="0">재개</text>
+</svg>

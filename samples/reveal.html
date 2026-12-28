@@ -1,0 +1,103 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>그래픽 레코딩 시안 · AMC</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#132c3e;color:#fffaf0;font:16px "Apple SD Gothic Neo","Malgun Gothic",sans-serif;height:100dvh;display:grid;place-content:center;gap:14px}
+main{width:min(100vw,calc((100dvh - 90px)*16/9));aspect-ratio:16/9;overflow:hidden;background:#fffaf0}
+section{background:#fffaf0;position:relative;width:1280px;height:720px;transform-origin:0 0;display:flex;flex-direction:column;justify-content:center;padding:0 80px;color:#162e42;font-size:32px;line-height:1.54;letter-spacing:-.035em}
+h1{font-size:54px;letter-spacing:-.055em;line-height:1.24;margin:0 0 26px}p{margin:12px 0}strong{color:#007366}em{color:#c04521;font-style:normal;font-weight:700}
+figure{position:absolute;right:56px;top:78px;width:524px;margin:0}svg,img{width:100%;display:block}figure{mix-blend-mode:multiply}svg{overflow:visible}svg text{font-weight:700;fill:#162e42;text-anchor:middle}footer{position:absolute;right:36px;bottom:22px;font-size:19px}
+.wide{justify-content:flex-start;padding-top:50px}.wide h1{margin-bottom:0}.wide figure{left:80px;top:181px;width:1120px}.wide p:last-of-type{position:absolute;bottom:40px;font-size:28px}
+nav{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap}
+button{color:inherit;background:transparent;border:1px solid #77939f;padding:9px 16px;border-radius:24px;font:inherit;cursor:pointer}
+button[aria-pressed=true]{background:#72e5be;color:#122f3d;border-color:transparent;font-weight:bold}button:hover{border-color:white}
+@media(max-width:700px){button{font-size:13px;padding:7px 10px}nav{max-width:100vw}}
+</style>
+<main><section></section></main>
+<nav aria-label="시안 선택"><button>02　수비드</button><button>07　동명이인</button><button>12　정책 순환</button><button id="compare">기존 도해 보기</button><button id="replay">↻ 다시 그리기</button></nav>
+<script>
+const slides=[
+[2,'cook','“수비드로 해 주세요”','재료를 봉투에 넣고 공기를 뺍니다.<br>물을 60도로 유지하면서<br>오랫동안 익힙니다.','이 과정을 아는 사람끼리는<br><strong>한 단어로 조리법을 공유합니다.</strong>'],
+[7,'people','엑셀의 중복 행을 지워 줘','<em>Y　요청한 방법</em><br>이름이 같은 행을 지운다.','<strong>X　실제 목적</strong><br>밋업 안내를 한 사람에게 한 번만 보낸다.<p>동명이인은 어떻게 될까요?</p>'],
+[12,'policy','반복 업무를 자동화하는 세 단계','“이 업무의 판단 기준과 예외를 정책 초안으로 써 줘.”','<strong>정책 기반 개발</strong>　실행 기록을 보고 규칙과 작업 환경을 함께 고칩니다.']]
+const section=document.querySelector('section'),buttons=[...document.querySelectorAll('button')]
+let index=Math.max(0,slides.findIndex(s=>s[0]===+location.hash.slice(1))),old=false
+function line(d,start,ms,width=6,color='#007366'){
+return '<path d="'+d+'" data-start="'+start+'" data-ms="'+ms+'" fill="none" stroke="'+color+'" stroke-width="'+width+'" stroke-linejoin="round" stroke-linecap="round"/>'
+}
+function caption(x,y,t,start,size=26){
+return '<text x="'+x+'" y="'+y+'" data-start="'+start+'" font-size="'+size+'">'+t+'</text>'
+}
+function sweep(x,y,w,h,start,ms){
+let d='M'+x+' '+y
+for(let i=0;i<=Math.ceil(h/39);i++)d+=' L'+(i%2?x:x+w)+' '+(y+i*39-12)
+return line(d,start,ms,67,'white')
+}
+function illustration(i,name){
+let mask='',detail='',width=524,height=569,box='0 25 524 524'
+if(i===0){
+mask=line('M66 296Q60 506 130 516T431 514L465 302Q270 240 58 290L15 319L65 365M463 308Q562 286 460 370',0,780,36,'white')+
+sweep(80,320,366,204,710,680)+line('M364 287L378 141Q401 89 447 125L430 282',1320,370,81,'white')+
+line('M35 252L100 210Q85 141 30 129Q13 31 121 50L176 78L127 115',1670,550,65,'white')+
+sweep(24,125,233,148,2130,570)+sweep(205,75,282,198,2670,530)
+detail=caption(340,89,'60°C',3190,34)+line('M304 100Q342 96 373 101',3380,380,7,'#ffbd2e')
+}else if(i===1){
+box='12 0 500 500'
+mask=line('M41 240Q72 81 155 118T224 240L113 278L33 354L42 440L219 441L213 344',0,670,53,'white')+
+sweep(39,139,188,313,610,710)+line('M388 109Q487 44 380 187L299 228L380 289L480 366L464 447L293 441L290 335',1550,660,65,'white')+
+sweep(297,93,199,350,2170,740)+sweep(223,57,75,49,2830,320)
+for(let j=0;j<2;j++){
+const x=137+j*251,t=1210+j*1570
+detail+=caption(x,516,'김민지',t,26)+caption(x,548,(j?'b':'a')+'@example.org',t+180,21)
+}
+detail+=line('M251 516L271 515M251 525L271 524M270 505L252 534',3340,500,4,'#c04521')
+}else{
+width=1120;height=430;box='50 0 1020 340'
+mask=line('M145 120L268 71L239 298L124 298L109 132L167 78',0,540,44,'white')+
+sweep(112,58,194,230,460,760)+line('M457 116L458 75L548 73L545 141M422 152L631 153L640 285L423 291Z',1580,590,46,'white')+
+sweep(435,113,233,178,2090,760)+line('M830 230Q772 72 892 97T925 202L1022 272L895 291',3200,560,62,'white')+
+sweep(764,65,258,217,3640,810)
+detail=caption(210,343,'① 정책 작성',1080,28)+line('M336 195Q365 186 396 194M382 179L399 194L380 206',1230,350)+
+caption(541,343,'② 하네스로 실행',2660,28)+line('M671 195Q700 186 729 194M714 179L732 194L715 209',2850,350)+
+caption(889,343,'③ 결과 관찰',4290,28)+line('M889 366Q892 404 844 402Q516 396 242 404Q208 405 209 365M192 382L209 363L225 381',4660,1060,6,'#007366')+
+line('M541 402L541 364M525 378L541 360L557 378',5740,320)
+}
+let [x,y,w,h]=box.split(' ')
+const areas = [
+  [[0,524,3190]],
+  [[0,261,1320],[261,263,2920]],
+  [[50,319,1230],[369,343,2860],[712,358,4460]]
+]
+for(const [left,size,delay] of areas[i]) {
+  mask+='<rect x="'+left+'" y="0" width="'+size+'" height="'+height+'" fill="white" data-start="'+delay+'" data-ms="140"/>'
+}
+return '<svg viewBox="0 0 '+width+' '+height+'" role="img" aria-label="'+slides[i][2]+'"><defs><mask id="ink" maskUnits="userSpaceOnUse" x="0" y="0" width="'+width+'" height="'+height+'">'+mask+'</mask></defs><image href="'+name+'.png" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" mask="url(#ink)"/>'+detail+'</svg>'
+}
+function resize(){section.style.transform='scale('+section.parentElement.clientWidth/1280+')'}
+function show(i,original=false){
+index=(i+3)%3;old=original
+const [num,name,title,p,q]=slides[index]
+section.className=index===2?'wide':''
+section.innerHTML='<h1>'+title+'</h1><p>'+p+'</p><p>'+q+'</p><figure>'+(old?'<img src="../assets/art/'+name+'.svg" alt="기존 도해">':illustration(index,name))+'</figure><footer>'+num+'</footer>'
+buttons.slice(0,3).forEach((b,j)=>b.setAttribute('aria-pressed',j===index))
+buttons[3].textContent=old?'새 시안 보기':'기존 도해 보기'
+resize()
+let svg=section.querySelector('svg')
+if(svg){
+for(let item of svg.querySelectorAll('[data-start]')){
+const length=item.tagName==='path'?item.getTotalLength():0
+const frames=length?[{strokeDasharray:String(length),strokeDashoffset:length},{strokeDasharray:String(length),strokeDashoffset:0}]:[{opacity:0},{opacity:1}]
+item.animate(frames,{duration:+item.dataset.ms||270,delay:+item.dataset.start,fill:'backwards',easing:'ease-in-out'})
+}
+}
+}
+buttons.slice(0,3).forEach((b,i)=>b.onclick=()=>{location.hash=slides[i][0];show(i)})
+buttons[3].onclick=()=>show(index,!old)
+buttons[4].onclick=()=>show(index)
+onresize=resize
+onkeydown=e=>{
+if(e.key==='ArrowRight'||e.key==='ArrowLeft')buttons[(index+(e.key==='ArrowRight'?1:2))%3].click()
+if(e.key.toLowerCase()==='r')show(index)
+}
+onhashchange=()=>{let i=slides.findIndex(s=>s[0]===+location.hash.slice(1));if(i>=0&&i!==index)show(i)}
+show(index)
+</script></html>

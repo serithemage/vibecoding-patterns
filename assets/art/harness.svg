@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 524 540" data-sketch="true" stroke-linecap="round" stroke-linejoin="round" font-family="Gaegu,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-weight="700" text-anchor="middle" letter-spacing="0">
+<path d="M12 59Q12 42 36 42L153 39Q180 40 178 64L181 139Q179 157 153 158L36 161Q10 161 12 136L12 59" transform="translate(166 184)" fill="none" stroke="#162e42" stroke-width="6" data-wait="0"></path>
+<path d="M92 40L90 19" transform="translate(166 184)" fill="none" stroke="#162e42" stroke-width="6" data-wait="0"></path>
+<path d="M91 19a10 10 0 1 0 -1 0" transform="translate(166 184)" fill="none" stroke="#162e42" stroke-width="6" data-wait="0"></path>
+<path d="M9 81Q-6 78 -4 91L-3 117L9 119" transform="translate(166 184)" fill="none" stroke="#162e42" stroke-width="5" data-wait="0"></path>
+<path d="M180 80L194 81L195 116L182 118" transform="translate(166 184)" fill="none" stroke="#162e42" stroke-width="5" data-wait="0"></path>
+<path d="M60 81L60 95" transform="translate(166 184)" fill="none" stroke="#162e42" stroke-width="11" data-wait="0"></path>
+<path d="M127 78L127 93" transform="translate(166 184)" fill="none" stroke="#162e42" stroke-width="11" data-wait="0"></path>
+<path d="M72 119Q94 141 120 116" transform="translate(166 184)" fill="none" stroke="#007c73" stroke-width="5" data-wait="0"></path>
+<path d="M26 65L41 52" transform="translate(166 184)" fill="none" stroke="#ffbc19" stroke-width="6" data-wait="0"></path>
+<path d="M29 76L54 53" transform="translate(166 184)" fill="none" stroke="#ffbc19" stroke-width="6" data-wait="0"></path>
+<path d="M141 144L163 126" transform="translate(166 184)" fill="none" stroke="#ffbc19" stroke-width="6" data-wait="0"></path>
+<path d="M157 145L169 135" transform="translate(166 184)" fill="none" stroke="#ffbc19" stroke-width="6" data-wait="0"></path>
+<path d="M160 221Q114 211 103 155" transform="translate(0 0)" fill="none" stroke="#007c73" stroke-width="4" data-wait="0"></path>
+<path d="M345 207Q395 191 410 144" transform="translate(0 0)" fill="none" stroke="#007c73" stroke-width="4" data-wait="0"></path>
+<path d="M162 349Q113 350 99 387" transform="translate(0 0)" fill="none" stroke="#007c73" stroke-width="4" data-wait="0"></path>
+<path d="M346 348Q393 361 407 395" transform="translate(0 0)" fill="none" stroke="#007c73" stroke-width="4" data-wait="0"></path>
+<path d="M56 37L133 30L142 105L65 112L56 37" transform="translate(0 0)" fill="none" stroke="#162e42" stroke-width="5" data-wait="0"></path>
+<path d="M76 56L116 51" transform="translate(0 0)" fill="none" stroke="#162e42" stroke-width="5" data-wait="0"></path>
+<path d="M78 72L119 68" transform="translate(0 0)" fill="none" stroke="#162e42" stroke-width="5" data-wait="0"></path>
+<path d="M80 88L111 85" transform="translate(0 0)" fill="none" stroke="#162e42" stroke-width="5" data-wait="0"></path>
+<text x="97" y="149" font-size="34" fill="#162e42" data-wait="0">지침</text>
+<path d="M372 92L404 55C395 25 426 11 439 21L426 41L438 51L458 34Q469 71 427 71L390 108L372 92" transform="translate(0 0)" fill="none" stroke="#162e42" stroke-width="5" data-wait="0"></path>
+<text x="415" y="144" font-size="34" fill="#162e42" data-wait="0">도구</text>
+<path d="M60 417L136 415L140 474L62 478L60 417" transform="translate(0 0)" fill="none" stroke="#162e42" stroke-width="6" data-wait="0"></path>
+<path d="M76 416C69 362 124 368 120 415" transform="translate(0 0)" fill="none" stroke="#162e42" stroke-width="6" data-wait="0"></path>
+<path d="M98 437L99 452" transform="translate(0 0)" fill="none" stroke="#162e42" stroke-width="6" data-wait="0"></path>
+<path d="M72 436L80 427" transform="translate(0 0)" fill="none" stroke="#ffbc19" stroke-width="7" data-wait="0"></path>
+<path d="M72 455L83 441" transform="translate(0 0)" fill="none" stroke="#ffbc19" stroke-width="7" data-wait="0"></path>
+<path d="M111 465L127 444" transform="translate(0 0)" fill="none" stroke="#ffbc19" stroke-width="7" data-wait="0"></path>
+<text x="99" y="518" font-size="34" fill="#162e42" data-wait="0">권한</text>
+<path d="M370 420L365 480L446 478L445 443" transform="translate(0 0)" fill="none" stroke="#162e42" stroke-width="5" data-wait="0"></path>
+<path d="M370 419L414 417" transform="translate(0 0)" fill="none" stroke="#162e42" stroke-width="5" data-wait="0"></path>
+<path d="M0 0Q12 10 22 27Q44 -9 79 -37" transform="translate(383 439)" fill="none" stroke="#007c73" stroke-width="10" data-wait="0"></path>
+<text x="409" y="518" font-size="34" fill="#162e42" data-wait="0">검사</text>
+</svg>

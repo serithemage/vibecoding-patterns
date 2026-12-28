@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 524 540" data-sketch="true" stroke-linecap="round" stroke-linejoin="round" font-family="Gaegu,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-weight="700" text-anchor="middle" letter-spacing="0">
+<path d="M129 65L128 71" transform="translate(0 0)" fill="none" stroke="#162e42" stroke-width="5" data-wait="0"></path>
+<path d="M128 129Q125 269 131 380" transform="translate(0 0)" fill="none" stroke="#162e42" stroke-width="5" data-wait="0"></path>
+<path d="M133 437L134 469" transform="translate(0 0)" fill="none" stroke="#162e42" stroke-width="5" data-wait="0"></path>
+<path d="M-25 -1C-25 -34 25 -37 26 -2C28 31 -22 33 -25 -1" transform="translate(129 99)" fill="none" stroke="#162e42" stroke-width="6" data-wait="0"></path>
+<path d="M-14 -4L5 -15L-11 8L14 -7L1 13" transform="translate(129 99)" fill="none" stroke="#007c73" stroke-width="7" data-wait="0"></path>
+<text x="257" y="110" font-size="34" fill="#162e42" data-wait="0">이전 버전</text>
+<path d="M128 168Q142 206 245 196Q361 183 354 244" transform="translate(0 0)" fill="none" stroke="#007c73" stroke-width="5" data-wait="0"></path>
+<path d="M355 295L355 307Q358 402 158 406" transform="translate(0 0)" fill="none" stroke="#007c73" stroke-width="5" data-wait="0"></path>
+<path d="M-25 -1C-25 -34 25 -37 26 -2C28 31 -22 33 -25 -1" transform="translate(354 269)" fill="none" stroke="#162e42" stroke-width="6" data-wait="0"></path>
+<path d="M-14 -4L5 -15L-11 8L14 -7L1 13" transform="translate(354 269)" fill="none" stroke="#ffbc19" stroke-width="7" data-wait="0"></path>
+<text x="435" y="279" font-size="32" fill="#162e42" data-wait="0">수정</text>
+<path d="M338 315L356 336L397 299" transform="translate(0 0)" fill="none" stroke="#007c73" stroke-width="7" data-wait="0"></path>
+<path d="M176 386L154 406L180 422" transform="translate(0 0)" fill="none" stroke="#007c73" stroke-width="6" data-wait="0"></path>
+<path d="M-25 -1C-25 -34 25 -37 26 -2C28 31 -22 33 -25 -1" transform="translate(132 408)" fill="none" stroke="#162e42" stroke-width="6" data-wait="0"></path>
+<path d="M-14 -4L5 -15L-11 8L14 -7L1 13" transform="translate(132 408)" fill="none" stroke="#007c73" stroke-width="7" data-wait="0"></path>
+<text x="267" y="469" font-size="32" fill="#162e42" data-wait="0">검토 후 합치기</text>
+<path d="M89 408Q42 392 46 311" transform="translate(0 0)" fill="none" stroke="#c64c29" stroke-width="5" data-wait="0"></path>
+<path d="M45 242Q42 130 87 100" transform="translate(0 0)" fill="none" stroke="#c64c29" stroke-width="5" data-wait="0"></path>
+<path d="M59 98L89 99L82 126" transform="translate(0 0)" fill="none" stroke="#c64c29" stroke-width="5" data-wait="0"></path>
+<text x="55" y="287" font-size="32" fill="#c64c29" data-wait="0">복원</text>
+</svg>

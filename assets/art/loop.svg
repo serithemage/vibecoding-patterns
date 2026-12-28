@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 420" data-sketch="true" stroke-linecap="round" stroke-linejoin="round" font-family="Gaegu,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-weight="700" text-anchor="middle" letter-spacing="0">
+<path d="M114 86L206 76L218 210L94 217L87 117L114 86L117 119L89 119" transform="translate(0 0)" fill="none" stroke="#162e42" stroke-width="5" data-wait="0"></path>
+<path d="M113 146L161 143" transform="translate(0 0)" fill="none" stroke="#162e42" stroke-width="5" data-wait="0"></path>
+<path d="M114 169L143 166" transform="translate(0 0)" fill="none" stroke="#162e42" stroke-width="5" data-wait="0"></path>
+<path d="M153 186L165 150L244 54L268 74L190 169L153 186" transform="translate(0 0)" fill="none" stroke="#162e42" stroke-width="5" data-wait="0"></path>
+<path d="M165 150L190 169" transform="translate(0 0)" fill="none" stroke="#162e42" stroke-width="5" data-wait="0"></path>
+<path d="M231 74L254 91" transform="translate(0 0)" fill="none" stroke="#162e42" stroke-width="5" data-wait="0"></path>
+<path d="M177 147L230 86L187 154L239 94" transform="translate(0 0)" fill="none" stroke="#ffbc19" stroke-width="9" data-wait="0"></path>
+<text x="171" y="266" font-size="34" fill="#162e42" data-wait="0">수정</text>
+<path d="M0 0Q46 -12 108 -2" transform="translate(287 152)" fill="none" stroke="#007c73" stroke-width="6" data-wait="0"></path>
+<path d="M85 -24L111 -2L87 16" transform="translate(287 152)" fill="none" stroke="#007c73" stroke-width="6" data-wait="0"></path>
+<path d="M519 48L622 147L519 247L416 145L519 48" transform="translate(0 0)" fill="none" stroke="#162e42" stroke-width="6" data-wait="0"></path>
+<text x="518" y="157" font-size="34" fill="#162e42" data-wait="0">검사</text>
+<path d="M0 0Q46 -12 108 -2" transform="translate(643 148)" fill="none" stroke="#007c73" stroke-width="6" data-wait="0"></path>
+<path d="M85 -24L111 -2L87 16" transform="translate(643 148)" fill="none" stroke="#007c73" stroke-width="6" data-wait="0"></path>
+<path d="M922 85Q837 30 795 118C758 215 879 251 926 178Q948 149 938 121" transform="translate(0 0)" fill="none" stroke="#162e42" stroke-width="6" data-wait="0"></path>
+<path d="M0 0Q12 10 22 27Q44 -9 79 -37" transform="translate(825 140)" fill="none" stroke="#007c73" stroke-width="10" data-wait="0"></path>
+<path d="M0 0l9 -35" transform="translate(948 70)" fill="none" stroke="#ffbc19" stroke-width="8" data-wait="0"></path>
+<path d="M24 12l31 -32" transform="translate(948 70)" fill="none" stroke="#ffbc19" stroke-width="8" data-wait="0"></path>
+<path d="M43 36l35 -9" transform="translate(948 70)" fill="none" stroke="#ffbc19" stroke-width="8" data-wait="0"></path>
+<text x="865" y="266" font-size="34" fill="#007c73" data-wait="0">통과하면 종료</text>
+<path d="M520 258L519 352Q519 374 488 373L83 374Q41 373 42 337L43 175Q43 153 71 155" transform="translate(0 0)" fill="none" stroke="#c64c29" stroke-width="6" data-wait="320"></path>
+<path d="M52 139L72 155L54 172" transform="translate(0 0)" fill="none" stroke="#c64c29" stroke-width="6" data-wait="0"></path>
+<text x="284" y="349" font-size="31" fill="#c64c29" data-wait="0">실패하면 다시 수정</text>
+<path d="M520 362Q631 362 721 356" transform="translate(0 0)" fill="none" stroke="#c64c29" stroke-width="6" data-wait="0"></path>
+<path d="M701 340L725 356L705 374" transform="translate(0 0)" fill="none" stroke="#c64c29" stroke-width="6" data-wait="0"></path>
+<text x="909" y="369" font-size="32" fill="#c64c29" data-wait="0">세 번 실패하면 중단</text>
+</svg>

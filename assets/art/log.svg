@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1176 518" font-family="Apple SD Gothic Neo,Malgun Gothic,sans-serif" letter-spacing="0">
+<text x="98.00" y="24.00" text-anchor="start" fill="#162e42" font-size="20" font-weight="600">전문가의 과제 수행 시간</text>
+<text x="425.00" y="24.00" text-anchor="middle" fill="#007366" font-size="18" font-weight="600">●  출시 당시 최고 기록</text>
+<text x="634.00" y="24.00" text-anchor="middle" fill="#527b78" font-size="18" font-weight="600">●  그 외 모델</text>
+<text x="866.00" y="24.00" text-anchor="middle" fill="#162e42" font-size="18" font-weight="600">세로선은 95% 신뢰구간, 점선은 추세선</text>
+<rect x="98" y="52" width="1060" height="45.20" fill="#ffcd59" opacity=".24"/>
+<text x="115.00" y="80.00" text-anchor="start" fill="#c04521" font-size="18" font-weight="600">16시간 초과 구간은 측정 신뢰도가 낮습니다</text>
+<path d="M98.00 52V439" stroke="#e9e3d7"/>
+<text x="98.00" y="473.00" text-anchor="middle" fill="#162e42" font-size="19" font-weight="600">2019</text>
+<path d="M229.40 52V439" stroke="#e9e3d7"/>
+<text x="229.40" y="473.00" text-anchor="middle" fill="#162e42" font-size="19" font-weight="600">2020</text>
+<path d="M361.16 52V439" stroke="#e9e3d7"/>
+<text x="361.16" y="473.00" text-anchor="middle" fill="#162e42" font-size="19" font-weight="600">2021</text>
+<path d="M492.56 52V439" stroke="#e9e3d7"/>
+<text x="492.56" y="473.00" text-anchor="middle" fill="#162e42" font-size="19" font-weight="600">2022</text>
+<path d="M623.96 52V439" stroke="#e9e3d7"/>
+<text x="623.96" y="473.00" text-anchor="middle" fill="#162e42" font-size="19" font-weight="600">2023</text>
+<path d="M755.36 52V439" stroke="#e9e3d7"/>
+<text x="755.36" y="473.00" text-anchor="middle" fill="#162e42" font-size="19" font-weight="600">2024</text>
+<path d="M887.12 52V439" stroke="#e9e3d7"/>
+<text x="887.12" y="473.00" text-anchor="middle" fill="#162e42" font-size="19" font-weight="600">2025</text>
+<path d="M1018.52 52V439" stroke="#e9e3d7"/>
+<text x="1018.52" y="473.00" text-anchor="middle" fill="#162e42" font-size="19" font-weight="600">2026</text>
+<text x="1155.00" y="473.00" text-anchor="end" fill="#162e42" font-size="18" font-weight="600">출시 연도</text>
+<g transform="translate(0 439.00)" opacity="0"><path d="M98 0H1158" stroke="#d5d8ce"/><text x="84.00" y="7.00" text-anchor="end" fill="#007366" font-size="19" font-weight="600">0</text></g>
+<g transform="translate(0 409.39)" opacity="1"><path d="M98 0H1158" stroke="#d5d8ce"/><text x="84.00" y="7.00" text-anchor="end" fill="#007366" font-size="19" font-weight="600">4초</text></g>
+<g transform="translate(0 337.75)" opacity="1"><path d="M98 0H1158" stroke="#d5d8ce"/><text x="84.00" y="7.00" text-anchor="end" fill="#007366" font-size="19" font-weight="600">36초</text></g>
+<g transform="translate(0 262.68)" opacity="1"><path d="M98 0H1158" stroke="#d5d8ce"/><text x="84.00" y="7.00" text-anchor="end" fill="#007366" font-size="19" font-weight="600">6분</text></g>
+<g transform="translate(0 187.60)" opacity="1"><path d="M98 0H1158" stroke="#d5d8ce"/><text x="84.00" y="7.00" text-anchor="end" fill="#007366" font-size="19" font-weight="600">1시간</text></g>
+<g transform="translate(0 142.40)" opacity="1"><path d="M98 0H1158" stroke="#d5d8ce"/><text x="84.00" y="7.00" text-anchor="end" fill="#007366" font-size="19" font-weight="600">4시간</text></g>
+<g transform="translate(0 119.80)" opacity="0"><path d="M98 0H1158" stroke="#d5d8ce"/><text x="84.00" y="7.00" text-anchor="end" fill="#007366" font-size="19" font-weight="600">8시간</text></g>
+<g transform="translate(0 106.58)" opacity="0"><path d="M98 0H1158" stroke="#d5d8ce"/><text x="84.00" y="7.00" text-anchor="end" fill="#007366" font-size="19" font-weight="600">12시간</text></g>
+<g transform="translate(0 97.20)" opacity="1"><path d="M98 0H1158" stroke="#d5d8ce"/><text x="84.00" y="7.00" text-anchor="end" fill="#007366" font-size="19" font-weight="600">16시간</text></g>
+<polyline points="161.29,439.00 161.29,439.00 161.29,439.00 161.29,439.00 161.29,439.00 161.29,439.00 161.29,439.00 168.63,436.48 176.46,433.79 184.28,431.10 192.11,428.41 199.94,425.72 207.76,423.03 215.59,420.34 223.42,417.65 231.25,414.96 239.07,412.27 246.90,409.58 254.73,406.89 262.55,404.20 270.38,401.51 278.21,398.82 286.03,396.13 293.86,393.44 301.69,390.75 309.51,388.06 317.34,385.37 325.17,382.68 333.00,379.99 340.82,377.30 348.65,374.61 356.48,371.92 364.30,369.23 372.13,366.54 379.96,363.85 387.78,361.16 395.61,358.47 403.44,355.78 411.27,353.09 419.09,350.40 426.92,347.71 434.75,345.02 442.57,342.33 450.40,339.64 458.23,336.95 466.05,334.26 473.88,331.57 481.71,328.88 489.54,326.19 497.36,323.50 505.19,320.81 513.02,318.12 520.84,315.43 528.67,312.74 536.50,310.05 544.32,307.36 552.15,304.67 559.98,301.98 567.81,299.29 575.63,296.60 583.46,293.91 591.29,291.22 599.11,288.53 606.94,285.84 614.77,283.15 622.59,280.46 630.42,277.77 638.25,275.08 646.08,272.39 653.90,269.70 661.73,267.01 669.56,264.32 677.38,261.63 685.21,258.94 693.04,256.25 700.86,253.56 708.69,250.87 716.52,248.18 724.35,245.49 732.17,242.80 740.00,240.11 747.83,237.42 755.65,234.73 763.48,232.04 771.31,229.35 779.13,226.66 786.96,223.97 794.79,221.28 802.62,218.59 810.44,215.90 818.27,213.21 826.10,210.52 833.92,207.83 841.75,205.14 849.58,202.45 857.40,199.76 865.23,197.07 873.06,194.38 880.89,191.69 888.71,189.00 896.54,186.31 904.37,183.62 912.19,180.93 920.02,178.24 927.85,175.55 935.67,172.86 943.50,170.17 951.33,167.48 959.16,164.79 966.98,162.10 974.81,159.41 982.64,156.72 990.46,154.03 998.29,151.34 1006.12,148.65 1013.94,145.96 1021.77,143.27 1029.60,140.58 1037.43,137.89 1045.25,135.20 1053.08,132.51" stroke="#007366" opacity=".75" fill="none" stroke-dasharray="7 6" stroke-width="2.5"/>
+<path d="M113.84 439.00V384.78m-4 0h8M109.84 439.00h8" fill="none" stroke="#007366" stroke-width="1.6" opacity=".38"/>
+<line x1="113.84" y1="416.40" x2="148" y2="387" stroke="#81958f" stroke-width="1.3"/>
+<path d="M282.68 398.43V370.29m-4 0h8M278.68 398.43h8" fill="none" stroke="#007366" stroke-width="1.6" opacity=".38"/>
+<line x1="282.68" y1="384.27" x2="283" y2="344" stroke="#81958f" stroke-width="1.3"/>
+<path d="M518.84 365.63V317.52m-4 0h8M514.84 365.63h8" fill="none" stroke="#007366" stroke-width="1.6" opacity=".38"/>
+<line x1="518.84" y1="337.79" x2="519" y2="297" stroke="#81958f" stroke-width="1.3"/>
+<path d="M649.88 299.61V253.32m-4 0h8M645.88 299.61h8" fill="none" stroke="#007366" stroke-width="1.6" opacity=".38"/>
+<line x1="649.88" y1="276.00" x2="635" y2="237" stroke="#81958f" stroke-width="1.3"/>
+<path d="M735.20 300.74V251.54m-4 0h8M731.20 300.74h8" fill="none" stroke="#007366" stroke-width="1.6" opacity=".38"/>
+<path d="M778.04 303.68V250.32m-4 0h8M774.04 303.68h8" fill="none" stroke="#87bcb1" stroke-width="1.6" opacity=".38"/>
+<path d="M791.00 298.83V258.90m-4 0h8M787.00 298.83h8" fill="none" stroke="#87bcb1" stroke-width="1.6" opacity=".38"/>
+<path d="M803.24 275.89V237.70m-4 0h8M799.24 275.89h8" fill="none" stroke="#007366" stroke-width="1.6" opacity=".38"/>
+<line x1="803.24" y1="257.69" x2="740" y2="226" stroke="#81958f" stroke-width="1.3"/>
+<path d="M816.92 265.58V219.75m-4 0h8M812.92 265.58h8" fill="none" stroke="#007366" stroke-width="1.6" opacity=".38"/>
+<path d="M847.16 240.86V206.72m-4 0h8M843.16 240.86h8" fill="none" stroke="#007366" stroke-width="1.6" opacity=".38"/>
+<line x1="847.16" y1="222.89" x2="754" y2="194" stroke="#81958f" stroke-width="1.3"/>
+<path d="M861.56 245.56V200.16m-4 0h8M857.56 245.56h8" fill="none" stroke="#007366" stroke-width="1.6" opacity=".38"/>
+<path d="M877.40 221.58V185.02m-4 0h8M873.40 221.58h8" fill="none" stroke="#007366" stroke-width="1.6" opacity=".38"/>
+<line x1="877.40" y1="201.79" x2="822" y2="167" stroke="#81958f" stroke-width="1.3"/>
+<path d="M906.56 207.09V169.60m-4 0h8M902.56 207.09h8" fill="none" stroke="#007366" stroke-width="1.6" opacity=".38"/>
+<path d="M924.92 180.49V149.86m-4 0h8M920.92 180.49h8" fill="none" stroke="#007366" stroke-width="1.6" opacity=".38"/>
+<line x1="924.92" y1="165.07" x2="864" y2="140" stroke="#81958f" stroke-width="1.3"/>
+<path d="M937.88 187.60V154.92m-4 0h8M933.88 187.60h8" fill="none" stroke="#87bcb1" stroke-width="1.6" opacity=".38"/>
+<path d="M964.88 188.00V155.73m-4 0h8M960.88 188.00h8" fill="none" stroke="#87bcb1" stroke-width="1.6" opacity=".38"/>
+<path d="M965.60 167.06V125.30m-4 0h8M961.60 167.06h8" fill="none" stroke="#007366" stroke-width="1.6" opacity=".38"/>
+<line x1="965.60" y1="147.86" x2="897" y2="116" stroke="#81958f" stroke-width="1.3"/>
+<path d="M1002.68 160.08V127.48m-4 0h8M998.68 160.08h8" fill="none" stroke="#007366" stroke-width="1.6" opacity=".38"/>
+<line x1="1002.68" y1="144.60" x2="1085" y2="224" stroke="#81958f" stroke-width="1.3"/>
+<path d="M1003.04 161.33V126.06m-4 0h8M999.04 161.33h8" fill="none" stroke="#87bcb1" stroke-width="1.6" opacity=".38"/>
+<path d="M1004.84 155.27V111.26m-4 0h8M1000.84 155.27h8" fill="none" stroke="#007366" stroke-width="1.6" opacity=".38"/>
+<path d="M1010.96 148.66V102.53m-4 0h8M1006.96 148.66h8" fill="none" stroke="#007366" stroke-width="1.6" opacity=".38"/>
+<line x1="1010.96" y1="129.89" x2="1099" y2="182" stroke="#81958f" stroke-width="1.3"/>
+<path d="M1031.12 133.36V53.80m-4 0h8M1027.12 133.36h8" fill="none" stroke="#007366" stroke-width="1.6" opacity=".38"/>
+<line x1="1031.12" y1="106.63" x2="880" y2="88" stroke="#81958f" stroke-width="1.3"/>
+<path d="M1031.12 149.19V102.49m-4 0h8M1027.12 149.19h8" fill="none" stroke="#87bcb1" stroke-width="1.6" opacity=".38"/>
+<path d="M1036.16 143.30V107.74m-4 0h8M1032.16 143.30h8" fill="none" stroke="#87bcb1" stroke-width="1.6" opacity=".38"/>
+<path d="M1041.20 150.61V104.44m-4 0h8M1037.20 150.61h8" fill="none" stroke="#87bcb1" stroke-width="1.6" opacity=".38"/>
+<path d="M1053.08 117.90V56.90m-4 0h8M1049.08 117.90h8" fill="none" stroke="#c04521" stroke-width="1.6" opacity=".38"/>
+<line x1="1053.08" y1="94.44" x2="890" y2="59" stroke="#81958f" stroke-width="1.3"/>
+<circle data-model="gpt2" cx="113.84" cy="416.40" r="6.4" fill="#007366" stroke="#fffaf0" stroke-width="1.5"><title>GPT-2 · 2019-02-14 · 0.05분 (95% 신뢰구간 0.01–0.14분)</title></circle>
+<circle data-model="davinci_002" cx="282.68" cy="384.27" r="6.4" fill="#007366" stroke="#fffaf0" stroke-width="1.5"><title>GPT-3 · 2020-05-28 · 0.14분 (95% 신뢰구간 0.09–0.22분)</title></circle>
+<circle data-model="gpt_3_5_turbo_instruct" cx="518.84" cy="337.79" r="6.4" fill="#007366" stroke="#fffaf0" stroke-width="1.5"><title>GPT-3.5 · 2022-03-15 · 0.60분 (95% 신뢰구간 0.26–1.12분)</title></circle>
+<circle data-model="gpt_4" cx="649.88" cy="276.00" r="6.4" fill="#007366" stroke="#fffaf0" stroke-width="1.5"><title>GPT-4 · 2023-03-14 · 3.99분 (95% 신뢰구간 1.93–8.00분)</title></circle>
+<circle data-model="gpt_4_1106_inspect" cx="735.20" cy="275.53" r="6.4" fill="#007366" stroke="#fffaf0" stroke-width="1.5"><title>GPT-4 Nov '23 · 2023-11-06 · 4.04분 (95% 신뢰구간 1.87–8.44분)</title></circle>
+<circle data-model="claude_3_opus_inspect" cx="778.04" cy="276.29" r="6.4" fill="#87bcb1" stroke="#fffaf0" stroke-width="1.5"><title>Claude 3 Opus · 2024-03-04 · 3.95분 (95% 신뢰구간 1.71–8.76분)</title></circle>
+<circle data-model="gpt_4_turbo_inspect" cx="791.00" cy="278.15" r="6.4" fill="#87bcb1" stroke="#fffaf0" stroke-width="1.5"><title>GPT-4 Turbo · 2024-04-09 · 3.73분 (95% 신뢰구간 1.98–6.74분)</title></circle>
+<circle data-model="gpt_4o_inspect" cx="803.24" cy="257.69" r="6.4" fill="#007366" stroke="#fffaf0" stroke-width="1.5"><title>GPT-4o · 2024-05-13 · 6.99분 (95% 신뢰구간 4.00–12.91분)</title></circle>
+<circle data-model="claude_3_5_sonnet_20240620_inspect" cx="816.92" cy="241.76" r="6.4" fill="#007366" stroke="#fffaf0" stroke-width="1.5"><title>Claude 3.5 Sonnet (Old) · 2024-06-20 · 11.40분 (95% 신뢰구간 5.49–22.38분)</title></circle>
+<circle data-model="o1_preview" cx="847.16" cy="222.89" r="6.4" fill="#007366" stroke="#fffaf0" stroke-width="1.5"><title>o1-preview · 2024-09-12 · 20.33분 (95% 신뢰구간 11.72–33.38분)</title></circle>
+<circle data-model="claude_3_5_sonnet_20241022_inspect" cx="861.56" cy="222.58" r="6.4" fill="#007366" stroke="#fffaf0" stroke-width="1.5"><title>Claude 3.5 Sonnet (New) · 2024-10-22 · 20.52분 (95% 신뢰구간 10.14–40.82분)</title></circle>
+<circle data-model="o1_inspect" cx="877.40" cy="201.79" r="6.4" fill="#007366" stroke="#fffaf0" stroke-width="1.5"><title>o1 · 2024-12-05 · 38.83분 (95% 신뢰구간 21.16–64.95분)</title></circle>
+<circle data-model="claude_3_7_sonnet_inspect" cx="906.56" cy="187.39" r="6.4" fill="#007366" stroke="#fffaf0" stroke-width="1.5"><title>Claude 3.7 Sonnet · 2025-02-24 · 60.39분 (95% 신뢰구간 33.01–104.23분)</title></circle>
+<circle data-model="o3_inspect" cx="924.92" cy="165.07" r="6.4" fill="#007366" stroke="#fffaf0" stroke-width="1.5"><title>o3 · 2025-04-16 · 119.73분 (95% 신뢰구간 74.62–190.94분)</title></circle>
+<circle data-model="claude_4_opus_inspect" cx="937.88" cy="170.83" r="6.4" fill="#87bcb1" stroke="#fffaf0" stroke-width="1.5"><title>Claude Opus 4 · 2025-05-22 · 100.37분 (95% 신뢰구간 59.99–163.45분)</title></circle>
+<circle data-model="claude_4_1_opus_inspect" cx="964.88" cy="170.79" r="6.4" fill="#87bcb1" stroke="#fffaf0" stroke-width="1.5"><title>Claude Opus 4.1 · 2025-08-05 · 100.47분 (95% 신뢰구간 59.27–159.45분)</title></circle>
+<circle data-model="gpt_5_2025_08_07_inspect" cx="965.60" cy="147.86" r="6.4" fill="#007366" stroke="#fffaf0" stroke-width="1.5"><title>GPT-5 · 2025-08-07 · 203.01분 (95% 신뢰구간 112.64–405.55분)</title></circle>
+<circle data-model="gemini_3_pro" cx="1002.68" cy="144.60" r="9" fill="#007366" stroke="#fffaf0" stroke-width="1.5"><title>Gemini 3 Pro · 2025-11-18 · 224.33분 (95% 신뢰구간 139.57–379.24분)</title></circle>
+<circle data-model="gpt_5_1_codex_max_inspect" cx="1003.04" cy="144.69" r="4" fill="#87bcb1" stroke="#fffaf0" stroke-width="1.5"><title>GPT-5.1-Codex-Max · 2025-11-19 · 223.71분 (95% 신뢰구간 134.31–396.21분)</title></circle>
+<circle data-model="claude_opus_4_5_inspect" cx="1004.84" cy="135.90" r="6.4" fill="#007366" stroke="#fffaf0" stroke-width="1.5"><title>Claude Opus 4.5 · 2025-11-24 · 292.99분 (95% 신뢰구간 161.72–623.70분)</title></circle>
+<circle data-model="gpt_5_2" cx="1010.96" cy="129.89" r="6.4" fill="#007366" stroke="#fffaf0" stroke-width="1.5"><title>GPT-5.2 (high) · 2025-12-11 · 352.25분 (95% 신뢰구간 198.07–815.18분)</title></circle>
+<circle data-model="claude_opus_4_6_inspect" cx="1031.12" cy="106.63" r="6.4" fill="#007366" stroke="#fffaf0" stroke-width="1.5"><title>Claude Opus 4.6 · 2026-02-05 · 718.81분 (95% 신뢰구간 316.69–3633.79분)</title></circle>
+<circle data-model="gpt_5_3_codex" cx="1031.12" cy="130.14" r="6.4" fill="#87bcb1" stroke="#fffaf0" stroke-width="1.5"><title>GPT-5.3-Codex (high) · 2026-02-05 · 349.53분 (95% 신뢰구간 194.91–816.35분)</title></circle>
+<circle data-model="gemini_3_1_pro" cx="1036.16" cy="127.06" r="6.4" fill="#87bcb1" stroke="#fffaf0" stroke-width="1.5"><title>Gemini 3.1 Pro · 2026-02-19 · 384.15분 (95% 신뢰구간 233.50–694.75분)</title></circle>
+<circle data-model="gpt_5_4" cx="1041.20" cy="130.88" r="6.4" fill="#87bcb1" stroke="#fffaf0" stroke-width="1.5"><title>GPT-5.4 (xhigh) · 2026-03-05 · 341.74분 (95% 신뢰구간 186.58–768.78분)</title></circle>
+<circle data-model="claude_mythos_preview_early_inspect" cx="1053.08" cy="94.44" r="6.4" fill="#c04521" stroke="#fffaf0" stroke-width="1.5"><title>Claude Mythos Preview (early) · 2026-04-07 · 1044.78분 (95% 신뢰구간 508.88–3304.26분)</title></circle>
+<g stroke="#fffaf0" stroke-width="5" paint-order="stroke" stroke-linejoin="round"><text x="148.00" y="393.00" text-anchor="middle" fill="#162e42" font-size="20" font-weight="600">GPT-2</text><text x="283.00" y="350.00" text-anchor="middle" fill="#162e42" font-size="20" font-weight="600">GPT-3</text><text x="519.00" y="303.00" text-anchor="middle" fill="#162e42" font-size="20" font-weight="600">GPT-3.5</text><text x="635.00" y="243.00" text-anchor="middle" fill="#162e42" font-size="20" font-weight="600">GPT-4</text><text x="740.00" y="232.00" text-anchor="middle" fill="#162e42" font-size="20" font-weight="600">GPT-4o</text><text x="754.00" y="200.00" text-anchor="middle" fill="#162e42" font-size="20" font-weight="600">o1-preview</text><text x="822.00" y="173.00" text-anchor="middle" fill="#162e42" font-size="20" font-weight="600">o1</text><text x="864.00" y="146.00" text-anchor="middle" fill="#162e42" font-size="20" font-weight="600">o3</text><text x="897.00" y="122.00" text-anchor="middle" fill="#162e42" font-size="20" font-weight="600">GPT-5</text><text x="1085.00" y="230.00" text-anchor="middle" fill="#162e42" font-size="20" font-weight="600">Gemini 3 Pro</text><text x="1099.00" y="188.00" text-anchor="middle" fill="#162e42" font-size="20" font-weight="600">GPT-5.2</text><text x="880.00" y="94.00" text-anchor="middle" fill="#162e42" font-size="20" font-weight="600">Claude Opus 4.6</text><text x="890.00" y="65.00" text-anchor="middle" fill="#c04521" font-size="20" font-weight="600">Mythos Preview (초기)</text></g>
+</svg>

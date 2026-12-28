@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 420" data-sketch="true" stroke-linecap="round" stroke-linejoin="round" font-family="Gaegu,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-weight="700" text-anchor="middle" letter-spacing="0">
+<path d="M88 75L107 256L288 236L274 29L130 44L88 75L135 71L130 43" transform="translate(0 0)" fill="none" stroke="#162e42" stroke-width="6" data-wait="0"></path>
+<path d="M128 98l-13 1 4 29 30 -3 -1 -13" transform="translate(0 0)" fill="none" stroke="#162e42" stroke-width="4" data-wait="0"></path>
+<path d="M156 100l85 -10" transform="translate(0 0)" fill="none" stroke="#162e42" stroke-width="4" data-wait="0"></path>
+<path d="M131 149l-10 1 3 28 30 -2 -2 -14" transform="translate(0 0)" fill="none" stroke="#162e42" stroke-width="4" data-wait="0"></path>
+<path d="M160 151l88 -8" transform="translate(0 0)" fill="none" stroke="#162e42" stroke-width="4" data-wait="0"></path>
+<path d="M134 201l-8 0 2 29 30 -3 -2 -13" transform="translate(0 0)" fill="none" stroke="#162e42" stroke-width="4" data-wait="0"></path>
+<path d="M165 199l76 -7" transform="translate(0 0)" fill="none" stroke="#162e42" stroke-width="4" data-wait="0"></path>
+<path d="M123 107l10 9 16 -28" transform="translate(0 0)" fill="none" stroke="#007c73" stroke-width="7" data-wait="0"></path>
+<path d="M127 157l9 9 16 -28" transform="translate(0 0)" fill="none" stroke="#007c73" stroke-width="7" data-wait="0"></path>
+<path d="M133 211l9 8 17 -31" transform="translate(0 0)" fill="none" stroke="#007c73" stroke-width="7" data-wait="0"></path>
+<path d="M104 69l20 -19 -2 12 -10 3" transform="translate(0 0)" fill="none" stroke="#ffbc19" stroke-width="8" data-wait="0"></path>
+<path d="M165 114L222 107" transform="translate(0 0)" fill="none" stroke="#ffbc19" stroke-width="8" data-wait="0"></path>
+<path d="M168 167L218 161" transform="translate(0 0)" fill="none" stroke="#ffbc19" stroke-width="8" data-wait="0"></path>
+<text x="187" y="302" font-size="34" fill="#162e42" data-wait="0">① 정책 작성</text>
+<path d="M313 145Q357 127 402 141" transform="translate(0 0)" fill="none" stroke="#007c73" stroke-width="6" data-wait="0"></path>
+<path d="M379 120L406 141L380 156" transform="translate(0 0)" fill="none" stroke="#007c73" stroke-width="6" data-wait="0"></path>
+<path d="M503 86L493 23L612 19L618 83" transform="translate(0 0)" fill="none" stroke="#162e42" stroke-width="6" data-wait="0"></path>
+<path d="M523 43L584 40" transform="translate(0 0)" fill="none" stroke="#162e42" stroke-width="6" data-wait="0"></path>
+<path d="M524 61L568 60" transform="translate(0 0)" fill="none" stroke="#162e42" stroke-width="6" data-wait="0"></path>
+<path d="M466 86L649 80Q686 79 685 111L680 199Q679 218 645 218" transform="translate(0 0)" fill="none" stroke="#162e42" stroke-width="6" data-wait="0"></path>
+<path d="M531 218L451 220Q426 220 431 184L435 106Q434 83 466 86" transform="translate(0 0)" fill="none" stroke="#162e42" stroke-width="6" data-wait="0"></path>
+<path d="M457 119L470 107L490 106" transform="translate(0 0)" fill="none" stroke="#007c73" stroke-width="8" data-wait="0"></path>
+<path d="M458 132L481 108" transform="translate(0 0)" fill="none" stroke="#007c73" stroke-width="8" data-wait="0"></path>
+<path d="M480 127L494 110" transform="translate(0 0)" fill="none" stroke="#007c73" stroke-width="8" data-wait="0"></path>
+<path d="M637 114l16 -15" transform="translate(0 0)" fill="none" stroke="#007c73" stroke-width="8" data-wait="0"></path>
+<path d="M650 127l18 -22" transform="translate(0 0)" fill="none" stroke="#007c73" stroke-width="8" data-wait="0"></path>
+<path d="M526 151L643 148" transform="translate(0 0)" fill="none" stroke="#162e42" stroke-width="5" data-wait="0"></path>
+<path d="M541 157L527 249L646 246L626 155" transform="translate(0 0)" fill="none" stroke="#162e42" stroke-width="5" data-wait="0"></path>
+<path d="M541 158L588 207L627 156" transform="translate(0 0)" fill="none" stroke="#162e42" stroke-width="5" data-wait="0"></path>
+<path d="M532 247L570 196" transform="translate(0 0)" fill="none" stroke="#162e42" stroke-width="5" data-wait="0"></path>
+<path d="M608 191L644 244" transform="translate(0 0)" fill="none" stroke="#162e42" stroke-width="5" data-wait="0"></path>
+<path d="M466 157a16 16 0 1 1 1 0" transform="translate(0 0)" fill="none" stroke="#162e42" stroke-width="5" data-wait="0"></path>
+<path d="M465 149L467 133" transform="translate(0 0)" fill="none" stroke="#162e42" stroke-width="5" data-wait="0"></path>
+<path d="M446 207l62 -2" transform="translate(0 0)" fill="none" stroke="#162e42" stroke-width="5" data-wait="0"></path>
+<path d="M649 207l18 -3" transform="translate(0 0)" fill="none" stroke="#162e42" stroke-width="5" data-wait="0"></path>
+<path d="M527 102L608 98L524 118L612 108L539 130L604 122" transform="translate(0 0)" fill="none" stroke="#ffbc19" stroke-width="10" data-wait="0"></path>
+<text x="556" y="302" font-size="34" fill="#162e42" data-wait="0">② 하네스로 실행</text>
+<path d="M702 141Q740 128 786 139" transform="translate(0 0)" fill="none" stroke="#007c73" stroke-width="6" data-wait="0"></path>
+<path d="M766 122L789 140L768 159" transform="translate(0 0)" fill="none" stroke="#007c73" stroke-width="6" data-wait="0"></path>
+<path d="M814 102L967 81L980 186L828 204L814 102" transform="translate(0 0)" fill="none" stroke="#162e42" stroke-width="5" data-wait="0"></path>
+<path d="M817 103L902 150L966 83" transform="translate(0 0)" fill="none" stroke="#162e42" stroke-width="5" data-wait="0"></path>
+<path d="M831 201L884 142" transform="translate(0 0)" fill="none" stroke="#162e42" stroke-width="5" data-wait="0"></path>
+<path d="M924 133L975 183" transform="translate(0 0)" fill="none" stroke="#162e42" stroke-width="5" data-wait="0"></path>
+<path d="M864 86L869 51L1015 66L1001 164L979 161" transform="translate(0 0)" fill="none" stroke="#162e42" stroke-width="5" data-wait="0"></path>
+<path d="M870 52L911 88" transform="translate(0 0)" fill="none" stroke="#162e42" stroke-width="5" data-wait="0"></path>
+<path d="M1015 67L986 85" transform="translate(0 0)" fill="none" stroke="#162e42" stroke-width="5" data-wait="0"></path>
+<path d="M977 130C897 79 845 206 934 223C997 237 1022 161 975 129" transform="translate(0 0)" fill="none" stroke="#162e42" stroke-width="7" data-wait="0"></path>
+<path d="M973 211L1054 267L1069 246L994 196" transform="translate(0 0)" fill="none" stroke="#162e42" stroke-width="7" data-wait="0"></path>
+<path d="M929 146Q899 164 913 191" transform="translate(0 0)" fill="none" stroke="#ffbc19" stroke-width="8" data-wait="0"></path>
+<path d="M1031 124L1065 111" transform="translate(0 0)" fill="none" stroke="#ffbc19" stroke-width="8" data-wait="0"></path>
+<path d="M1046 144L1084 144" transform="translate(0 0)" fill="none" stroke="#ffbc19" stroke-width="8" data-wait="0"></path>
+<path d="M1041 168L1065 181" transform="translate(0 0)" fill="none" stroke="#ffbc19" stroke-width="8" data-wait="0"></path>
+<text x="934" y="302" font-size="34" fill="#162e42" data-wait="0">③ 결과 관찰</text>
+<path d="M936 325C937 391 874 373 751 375Q575 372 379 379C240 381 180 395 187 325" transform="translate(0 0)" fill="none" stroke="#007c73" stroke-width="6" data-wait="380"></path>
+<path d="M168 349L187 319L210 346" transform="translate(0 0)" fill="none" stroke="#007c73" stroke-width="6" data-wait="0"></path>
+<path d="M555 375L557 324" transform="translate(0 0)" fill="none" stroke="#007c73" stroke-width="6" data-wait="0"></path>
+<path d="M536 347L557 320L576 345" transform="translate(0 0)" fill="none" stroke="#007c73" stroke-width="6" data-wait="0"></path>
+</svg>

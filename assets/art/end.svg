@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 524 540" data-sketch="true" stroke-linecap="round" stroke-linejoin="round" font-family="Gaegu,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-weight="700" text-anchor="middle" letter-spacing="0">
+<path d="M115 97L82 99L96 464L406 454L389 84L344 86" transform="translate(0 0)" fill="none" stroke="#fffaf0" stroke-width="7" data-wait="0"></path>
+<path d="M148 83L182 81C177 10 286 4 290 76L326 75L329 133L149 139L148 83" transform="translate(0 0)" fill="none" stroke="#fffaf0" stroke-width="7" data-wait="0"></path>
+<path d="M223 70C225 48 257 48 255 67C254 86 222 89 223 70" transform="translate(0 0)" fill="none" stroke="#ffbc19" stroke-width="6" data-wait="0"></path>
+<path d="M176 116L298 109" transform="translate(0 0)" fill="none" stroke="#ffbc19" stroke-width="6" data-wait="0"></path>
+<path d="M0 0l1 46 54 -2 -1 -25" transform="translate(126 184)" fill="none" stroke="#fffaf0" stroke-width="4" data-wait="0"></path>
+<path d="M0 0l32 -2" transform="translate(126 184)" fill="none" stroke="#fffaf0" stroke-width="4" data-wait="0"></path>
+<text x="276" y="217" font-size="34" fill="#fffaf0" data-wait="0">목적</text>
+<path d="M0 0Q12 10 22 27Q44 -9 79 -37" transform="translate(135 203)" fill="none" stroke="#72e5be" stroke-width="10" data-wait="0"></path>
+<path d="M0 0l1 46 54 -2 -1 -25" transform="translate(126 285)" fill="none" stroke="#fffaf0" stroke-width="4" data-wait="140"></path>
+<path d="M0 0l32 -2" transform="translate(126 285)" fill="none" stroke="#fffaf0" stroke-width="4" data-wait="0"></path>
+<text x="276" y="318" font-size="34" fill="#fffaf0" data-wait="0">검증</text>
+<path d="M0 0Q12 10 22 27Q44 -9 79 -37" transform="translate(135 304)" fill="none" stroke="#72e5be" stroke-width="10" data-wait="0"></path>
+<path d="M0 0l1 46 54 -2 -1 -25" transform="translate(126 386)" fill="none" stroke="#fffaf0" stroke-width="4" data-wait="140"></path>
+<path d="M0 0l32 -2" transform="translate(126 386)" fill="none" stroke="#fffaf0" stroke-width="4" data-wait="0"></path>
+<text x="276" y="419" font-size="34" fill="#fffaf0" data-wait="0">재발 방지</text>
+<path d="M0 0Q12 10 22 27Q44 -9 79 -37" transform="translate(135 405)" fill="none" stroke="#72e5be" stroke-width="10" data-wait="0"></path>
+<path d="M0 0l9 -35" transform="translate(414 87)" fill="none" stroke="#ffbc19" stroke-width="8" data-wait="140"></path>
+<path d="M24 12l31 -32" transform="translate(414 87)" fill="none" stroke="#ffbc19" stroke-width="8" data-wait="0"></path>
+<path d="M43 36l35 -9" transform="translate(414 87)" fill="none" stroke="#ffbc19" stroke-width="8" data-wait="0"></path>
+<path d="M122 495Q250 484 418 487" transform="translate(0 0)" fill="none" stroke="#ffbc19" stroke-width="8" data-wait="0"></path>
+<path d="M196 509L374 500" transform="translate(0 0)" fill="none" stroke="#ffbc19" stroke-width="8" data-wait="0"></path>
+</svg>

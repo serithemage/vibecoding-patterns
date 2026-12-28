@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 524 540" data-sketch="true" stroke-linecap="round" stroke-linejoin="round" font-family="Gaegu,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-weight="700" text-anchor="middle" letter-spacing="0">
+<path d="M0 5L145 0L150 102L4 107L0 5" transform="translate(26 192)" fill="none" stroke="#162e42" stroke-width="5" data-wait="0"></path>
+<path d="M1 6L77 68L145 0" transform="translate(26 192)" fill="none" stroke="#162e42" stroke-width="5" data-wait="0"></path>
+<path d="M5 104L56 52" transform="translate(26 192)" fill="none" stroke="#162e42" stroke-width="5" data-wait="0"></path>
+<path d="M101 49L148 100" transform="translate(26 192)" fill="none" stroke="#162e42" stroke-width="5" data-wait="0"></path>
+<path d="M65 61L77 71L93 55" transform="translate(26 192)" fill="none" stroke="#007c73" stroke-width="8" data-wait="0"></path>
+<text x="102" y="365" font-size="35" fill="#162e42" data-wait="0">첫 실행</text>
+<text x="102" y="421" font-size="36" fill="#007c73" data-wait="0">초안 +1</text>
+<path d="M141 157C153 65 369 58 388 157" transform="translate(0 0)" fill="none" stroke="#007c73" stroke-width="7" data-wait="0"></path>
+<path d="M365 138L389 157L402 126" transform="translate(0 0)" fill="none" stroke="#007c73" stroke-width="7" data-wait="0"></path>
+<text x="262" y="58" font-size="32" fill="#162e42" data-wait="0">같은 파일</text>
+<path d="M0 5L145 0L150 102L4 107L0 5" transform="translate(344 192)" fill="none" stroke="#162e42" stroke-width="5" data-wait="240"></path>
+<path d="M1 6L77 68L145 0" transform="translate(344 192)" fill="none" stroke="#162e42" stroke-width="5" data-wait="0"></path>
+<path d="M5 104L56 52" transform="translate(344 192)" fill="none" stroke="#162e42" stroke-width="5" data-wait="0"></path>
+<path d="M101 49L148 100" transform="translate(344 192)" fill="none" stroke="#162e42" stroke-width="5" data-wait="0"></path>
+<path d="M65 61L77 71L93 55" transform="translate(344 192)" fill="none" stroke="#007c73" stroke-width="8" data-wait="0"></path>
+<text x="418" y="365" font-size="35" fill="#162e42" data-wait="0">다시 실행</text>
+<text x="418" y="421" font-size="36" fill="#007c73" data-wait="0">추가 +0</text>
+<path d="M217 232Q254 228 296 233" transform="translate(0 0)" fill="none" stroke="#162e42" stroke-width="8" data-wait="0"></path>
+<path d="M219 253L293 253" transform="translate(0 0)" fill="none" stroke="#162e42" stroke-width="8" data-wait="0"></path>
+<path d="M349 442Q412 432 487 439" transform="translate(0 0)" fill="none" stroke="#ffbc19" stroke-width="9" data-wait="0"></path>
+<path d="M369 452L446 447" transform="translate(0 0)" fill="none" stroke="#ffbc19" stroke-width="9" data-wait="0"></path>
+<path d="M0 0l9 -35" transform="translate(435 145)" fill="none" stroke="#ffbc19" stroke-width="8" data-wait="0"></path>
+<path d="M24 12l31 -32" transform="translate(435 145)" fill="none" stroke="#ffbc19" stroke-width="8" data-wait="0"></path>
+<path d="M43 36l35 -9" transform="translate(435 145)" fill="none" stroke="#ffbc19" stroke-width="8" data-wait="0"></path>
+</svg>
