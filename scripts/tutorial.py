@@ -1,5 +1,6 @@
 """Build a portable Korean tutorial from seven Markdown lessons."""
 from pathlib import Path
+from html import escape
 import csv
 import json
 import re
@@ -9,9 +10,9 @@ root = Path(__file__).resolve().parents[1]
 source = root / 'tutorial'
 dest = root / 'docs/vibe-coding-tutorial'
 chapters = [
-    (1,4,'명단과 XY 문제'), (5,10,'인터뷰와 의도 문서'),
-    (11,13,'하네스와 MCP'), (14,18,'정책과 자동 검사'),
-    (19,20,'GitHub와 배포'), (21,22,'AI 도구 비교'), (23,27,'팀과 클라우드')
+    (1,4,'패턴 언어와 AI의 능력'), (5,10,'질문과 의도 공학'),
+    (11,13,'하네스와 도구 연결'), (14,18,'정책과 테스트 자동화'),
+    (19,20,'변경 이력과 배포'), (21,22,'AI 도구를 고르는 기준'), (23,27,'개인 도구와 클라우드')
 ]
 demo = """<div id="practice" class="lab">
 <div class="actions"><label for="rule">중복으로 볼 기준</label>
@@ -36,25 +37,59 @@ calculator = """<div id="batch" class="lab">
 
 def picture(name, desc):
     svg = (root/'assets/art'/f'{name}.svg').read_text()
-    return svg.replace('<svg ',f'<svg role="img" aria-label="{desc}" ',1)
+    return svg.replace('<svg ', f'<svg role="img" aria-label="{escape(desc)}" ', 1)
 
-def build_tutorial(fonts_css,licenses):
-    files=sorted(source.glob('[0-9][0-9]-*.md'))
-    assert len(files)==len(chapters)
-    nav, body=[],[]
-    for i,(file,(start,end,title)) in enumerate(zip(files,chapters),1):
+
+def figure(match):
+    name, caption = match.groups()
+    kind = 'chart' if name in ('log', 'linear') else 'sketch'
+    return (f'<figure class="{kind}"><div class="paper">{picture(name, caption)}</div>'
+            f'<figcaption>{escape(caption)}</figcaption></figure>')
+
+
+def markdown(text):
+    return subprocess.check_output(
+        ['pandoc', '-f', 'gfm', '-t', 'html5', '--wrap=none', '--shift-heading-level-by=1'],
+        input=text, text=True)
+
+
+def build_tutorial(fonts_css, licenses):
+    files = sorted(source.glob('[0-9][0-9]-*.md'))
+    slides = (root/'slides.md').read_text().split('\n---\n')[1:]
+    assert len(files) == len(chapters) and len(slides) == chapters[-1][1]
+    nav, body = [], []
+    for i, (file, (start, end, title)) in enumerate(zip(files, chapters), 1):
         nav.append(f'<a href="#part{i}"><b>{i:02}</b>{title}</a>')
-        article=subprocess.check_output(['pandoc','-f','gfm','-t','html5','--wrap=none','--shift-heading-level-by=1',str(file)],text=True)
-        article=article.replace('<!-- demo -->',demo).replace('<!-- tests -->',tests)
-        article=article.replace('<!-- batch-calculator -->',calculator)
-        article=re.sub(r'<!-- figure:(\w+) -->',lambda m:'<figure>'+picture(m[1],'완료한 파일을 남기고 중단 지점부터 다시 실행' if m[1]=='spot' else title)+'</figure>',article)
-        body.append(f'<section id="part{i}"><div class="line"><span>{i:02} / 07</span><a href="../index.html#{start}">슬라이드 {start}–{end}장 ↗</a></div>{article}</section>')
-    dest.mkdir(parents=True,exist_ok=True)
+        intro, *passages = re.split(r'^## (\d+)\. (.+)\n', file.read_text(), flags=re.M)
+        assert list(map(int, passages[::3])) == list(range(start, end+1)), file
+        body.append(f'<section id="part{i}"><div class="line"><span>제{i}부</span>'
+                    f'<a href="../index.html#{start}">슬라이드 {start}–{end}장 ↗</a></div>{markdown(intro)}')
+        notes = []
+        for number, heading, text in zip(passages[::3], passages[1::3], passages[2::3]):
+            n = int(number)
+            slide = slides[n-1]
+            timing, note = re.search(r'<!-- (\d\d:\d\d–\d\d:\d\d) \| (.+?) -->', slide).groups()
+            url = f'../index.html#{n}'
+            notes.append(f'<p><a href="{url}">{number}장 · {timing}</a><br>{escape(note)}</p>')
+            if '<!-- prompt -->' in text:
+                prompt = re.search('^> (.+)$', slide, re.M)[1].replace('<br>', ' ')
+                text = text.replace('<!-- prompt -->', '> '+prompt)
+            if '<!-- batch-table -->' in text:
+                table = '\n'.join(row for row in slide.splitlines() if row.startswith('|'))
+                text = text.replace('<!-- batch-table -->', table)
+            article = re.sub(r'<!-- figure:(\w+) \| (.+?) -->', figure, markdown(text))
+            body.append(f'<article id="slide{n}"><h3><a href="{url}" aria-label="슬라이드 {n}장 열기">{number} ↗</a>'
+                        f'{escape(heading)}</h3>{article}</article>')
+        body.append('<details class="notes"><summary>발표자 노트 원문 · '
+                    f'{start}–{end}장</summary>{"".join(notes)}</details></section>')
+    dest.mkdir(parents=True, exist_ok=True)
     with (source/'meetup.csv').open() as f:
-        rows=list(csv.reader(f))[1:]
-    (dest/'meetup.csv').write_text((source/'meetup.csv').read_text(),encoding='utf-8-sig')
-    lab=(source/'lab.js').read_text().replace('__ROWS__',json.dumps(rows,ensure_ascii=False))
-    page=(source/'page.html').read_text()
-    for key,value in [('FONTS',fonts_css),('HERO',picture('people','같은 이름에 서로 다른 주소를 가진 두 신청자')),('NAV',''.join(nav)),('CONTENT',''.join(body)),('SCRIPT',lab)]:
-        page=page.replace(f'__{key}__',value)
-    (dest/'index.html').write_text(page.replace('</style>',f'</style><!--\n{licenses}\n-->'))
+        rows = list(csv.reader(f))[1:]
+    (dest/'meetup.csv').write_text((source/'meetup.csv').read_text(), encoding='utf-8-sig')
+    lab = (source/'lab.js').read_text().replace('__ROWS__', json.dumps(rows, ensure_ascii=False))
+    page = (source/'page.html').read_text()
+    for key, value in [('FONTS', fonts_css), ('HERO', picture('cook', '밀봉한 재료를 일정한 온도의 물에서 익히는 수비드')),
+                       ('NAV', ''.join(nav)), ('CONTENT', ''.join(body)), ('SCRIPT', lab),
+                       ('DEMO',demo), ('TESTS',tests), ('CALCULATOR', calculator)]:
+        page = page.replace(f'__{key}__', value)
+    (dest/'index.html').write_text(page.replace('</style>', f'</style><!--\n{licenses}\n-->'))

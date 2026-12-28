@@ -72,7 +72,7 @@ style: |
   section.links p:last-of-type a {color:#72e5be}
 ---
 <!-- _class: ink -->
-<!-- _footer: "[튜토리얼 읽기](https://serithemage.github.io/vibecoding-patterns/vibe-coding-tutorial/)" -->
+<!-- _footer: "[발표 해설 읽기](https://serithemage.github.io/vibecoding-patterns/vibe-coding-tutorial/)" -->
 **AMC 첫 밋업　 2026. 12. 29**
 
 # 비개발자를 위한<br>바이브 코딩<br>패턴과 팁
@@ -475,6 +475,6 @@ Claude Code, Codex, Antigravity 중 익숙한 도구로 작은 일을 맡겨 보
 
 [![저장소 QR 코드](assets/art/qr_repo.svg)](https://github.com/serithemage/vibecoding-patterns)<br>[https://github.com/serithemage/vibecoding-patterns](https://github.com/serithemage/vibecoding-patterns)
 
-[튜토리얼에서 가상 명단으로 직접 해보기](https://serithemage.github.io/vibecoding-patterns/vibe-coding-tutorial/)
+[발표 해설과 그림으로 다시 읽기](https://serithemage.github.io/vibecoding-patterns/vibe-coding-tutorial/)
 
-<!-- 28:00–30:00 | 왼쪽 QR 코드는 오늘 보신 발표 자료, 오른쪽은 원고와 소스 코드가 있는 GitHub 저장소입니다. 슬라이드 아래 링크에서 가상 명단으로 실습할 수 있습니다. 처음에는 엑셀에서 같은 이름을 지워 달라고 했습니다. 인터뷰를 거쳐 행사 번호와 주소가 모두 같을 때만 중복으로 정했고, 자동 테스트로 동명이인과 재실행을 확인했습니다. 세 문장을 기억해 주세요. “목적이 분명해질 때까지 하나씩 물어봐 줘.” “성공과 실패를 구별할 예를 하나씩 들어 줘.” “같은 실수가 반복되면 재발을 막도록 하네스를 고쳐 줘.” 촬영할 시간을 드리겠습니다. 감사합니다. -->
+<!-- 28:00–30:00 | 왼쪽 QR 코드는 오늘 보신 발표 자료, 오른쪽은 원고와 소스 코드가 있는 GitHub 저장소입니다. 슬라이드 아래 링크에서 오늘의 개념을 그림과 함께 다시 읽을 수 있습니다. 처음에는 엑셀에서 같은 이름을 지워 달라고 했습니다. 인터뷰를 거쳐 행사 번호와 주소가 모두 같을 때만 중복으로 정했고, 자동 테스트로 동명이인과 재실행을 확인했습니다. 세 문장을 기억해 주세요. “목적이 분명해질 때까지 하나씩 물어봐 줘.” “성공과 실패를 구별할 예를 하나씩 들어 줘.” “같은 실수가 반복되면 재발을 막도록 하네스를 고쳐 줘.” 촬영할 시간을 드리겠습니다. 감사합니다. -->

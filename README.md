@@ -2,7 +2,7 @@
 
 2026년 12월 29일 AMC 첫 밋업 · 정도현 · 실습 없이 30분
 
-[발표 자료 열기](https://serithemage.github.io/vibecoding-patterns/) · [튜토리얼](https://serithemage.github.io/vibecoding-patterns/vibe-coding-tutorial/) · [METR 축 전환부터 보기](https://serithemage.github.io/vibecoding-patterns/#3) · [Marp 원고](slides.md)
+[발표 자료 열기](https://serithemage.github.io/vibecoding-patterns/) · [발표 해설](https://serithemage.github.io/vibecoding-patterns/vibe-coding-tutorial/) · [METR 축 전환부터 보기](https://serithemage.github.io/vibecoding-patterns/#3) · [Marp 원고](slides.md)
 
 검수와 발표에 같은 HTML 파일을 사용합니다. 저장소에서 `review.html`을 열어도 같은 파일이 열립니다. 다른 기기로 옮길 때는 글꼴과 그림이 포함된 `docs/index.html` 한 파일을 복사하세요.
 
@@ -17,9 +17,11 @@
 | 21:30–24:30 | AI 도구 선택과 개인 업무 |
 | 24:30–30:00 | AWS, 병렬 처리, 스팟과 마무리 |
 
-## 튜토리얼
+## 발표 해설
 
-[밋업 명단으로 배우는 바이브 코딩](https://serithemage.github.io/vibecoding-patterns/vibe-coding-tutorial/)은 7개 장으로 구성했습니다. 예상 학습 시간은 약 35분입니다. 별도 가입이나 유료 도구 없이 브라우저에서 가상 명단 처리와 수정 전후 테스트를 실행할 수 있습니다. [1 PB 배치 계산기](https://serithemage.github.io/vibecoding-patterns/vibe-coding-tutorial/#batch)에서 동시 실행 수와 처리 속도에 따른 차이도 확인할 수 있습니다. [튜토리얼 원고](tutorial/README.md)에는 각 장의 주제와 수정 방법이 있습니다.
+[비개발자를 위한 바이브 코딩 패턴과 팁](https://serithemage.github.io/vibecoding-patterns/vibe-coding-tutorial/)은 발표 슬라이드 27장과 발표자 노트를 바탕으로 개발자들이 쓰는 개념을 7개 주제로 풀어 쓴 글입니다. 수비드와 패턴 언어, 동명이인과 XY 문제, 중복 처리와 멱등성에서 출발해 자동 검사와 배포, 클라우드까지 이어집니다. 소제목의 번호로 해당 슬라이드를 열고 각 부 끝에서 발표자 노트 원문을 읽을 수 있습니다.
+
+[해설 원고](tutorial/README.md) · [부록의 명단 예제와 비용 계산기](https://serithemage.github.io/vibecoding-patterns/vibe-coding-tutorial/#extra)
 
 ## 파일 위치
 
@@ -45,7 +47,7 @@ Python 3.10 이상, Node.js 18 이상, Pandoc 3와 Marp CLI(검수 환경 4.2.3)
 python3 scripts/build.py
 ```
 
-빌드하면 `assets/art`의 SVG를 다시 만들고, 글꼴과 SVG, [전환 코드](scripts/motion.js)를 `docs/index.html`에 넣습니다. HTML에는 발표자 노트도 포함됩니다. 튜토리얼은 같은 명령으로 `docs/vibe-coding-tutorial/`에 생성됩니다. GitHub Pages는 main 브랜치의 docs 폴더를 게시합니다. Marp 편집기 미리보기와 Marp CLI의 기본 출력에서는 두 그래프가 정지 화면으로 표시됩니다.
+빌드하면 `assets/art`의 SVG를 다시 만들고, 글꼴과 SVG, [전환 코드](scripts/motion.js)를 `docs/index.html`에 넣습니다. HTML에는 발표자 노트도 포함됩니다. 발표 해설은 같은 명령으로 `docs/vibe-coding-tutorial/`에 생성됩니다. GitHub Pages는 main 브랜치의 docs 폴더를 게시합니다. Marp 편집기 미리보기와 Marp CLI의 기본 출력에서는 두 그래프가 정지 화면으로 표시됩니다.
 
 ## 그래픽 레코딩
 

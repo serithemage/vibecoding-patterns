@@ -78,11 +78,22 @@ for(const q of document.querySelectorAll('blockquote')){
   }
   q.append(btn)
 }
+// Keep links to the former inline exercises working from the appendix.
+function openAppendix(){
+  const target=document.getElementById(location.hash.slice(1))
+  const fold=target?.closest('#extra details')
+  if(fold){
+    fold.open=true
+    requestAnimationFrame(()=>target.scrollIntoView())
+  }
+}
+addEventListener('hashchange',openAppendix)
+addEventListener('load',openAppendix)
 const sections=[...document.querySelectorAll('main section')]
 const links=[...document.querySelectorAll('nav a')]
 function update(){
   const max=document.documentElement.scrollHeight-innerHeight
-  const current=scrollY>=max-3?sections.length-1:sections.filter(s=>s.getBoundingClientRect().top<160).length-1
+  const current=document.getElementById('extra').getBoundingClientRect().top<160?-1:sections.filter(s=>s.getBoundingClientRect().top<160).length-1
   links.forEach((l,i)=>i===current?l.setAttribute('aria-current','location'):l.removeAttribute('aria-current'))
   document.querySelector('#progress').style.width=100*scrollY/Math.max(1,max)+'%'
 }
