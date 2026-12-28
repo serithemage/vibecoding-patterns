@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 303" data-sketch="true" stroke-linecap="round" stroke-linejoin="round" font-family="Gaegu,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-weight="700" text-anchor="middle" letter-spacing="0">
+<path d="M12 59Q12 42 36 42L153 39Q180 40 178 64L181 139Q179 157 153 158L36 161Q10 161 12 136L12 59" transform="translate(48 53)" fill="none" stroke="#162e42" stroke-width="6" data-wait="0"></path>
+<path d="M92 40L90 19" transform="translate(48 53)" fill="none" stroke="#162e42" stroke-width="6" data-wait="0"></path>
+<path d="M91 19a10 10 0 1 0 -1 0" transform="translate(48 53)" fill="none" stroke="#162e42" stroke-width="6" data-wait="0"></path>
+<path d="M9 81Q-6 78 -4 91L-3 117L9 119" transform="translate(48 53)" fill="none" stroke="#162e42" stroke-width="5" data-wait="0"></path>
+<path d="M180 80L194 81L195 116L182 118" transform="translate(48 53)" fill="none" stroke="#162e42" stroke-width="5" data-wait="0"></path>
+<path d="M60 81L60 95" transform="translate(48 53)" fill="none" stroke="#162e42" stroke-width="11" data-wait="0"></path>
+<path d="M127 78L127 93" transform="translate(48 53)" fill="none" stroke="#162e42" stroke-width="11" data-wait="0"></path>
+<path d="M72 119Q94 141 120 116" transform="translate(48 53)" fill="none" stroke="#007c73" stroke-width="5" data-wait="0"></path>
+<path d="M26 65L41 52" transform="translate(48 53)" fill="none" stroke="#ffbc19" stroke-width="6" data-wait="0"></path>
+<path d="M29 76L54 53" transform="translate(48 53)" fill="none" stroke="#ffbc19" stroke-width="6" data-wait="0"></path>
+<path d="M141 144L163 126" transform="translate(48 53)" fill="none" stroke="#ffbc19" stroke-width="6" data-wait="0"></path>
+<path d="M157 145L169 135" transform="translate(48 53)" fill="none" stroke="#ffbc19" stroke-width="6" data-wait="0"></path>
+<text x="143" y="271" font-size="38" fill="#162e42" data-wait="0">AI 앱</text>
+<path d="M271 107Q471 98 698 108" transform="translate(0 0)" fill="none" stroke="#007c73" stroke-width="6" data-wait="0"></path>
+<path d="M678 89L701 108L677 126" transform="translate(0 0)" fill="none" stroke="#007c73" stroke-width="6" data-wait="0"></path>
+<text x="480" y="77" font-size="36" fill="#007c73" data-wait="0">신청 명단을 읽어 줘</text>
+<path d="M704 189Q511 197 276 189" transform="translate(0 0)" fill="none" stroke="#162e42" stroke-width="6" data-wait="0"></path>
+<path d="M296 169L272 189L296 208" transform="translate(0 0)" fill="none" stroke="#162e42" stroke-width="6" data-wait="0"></path>
+<text x="482" y="242" font-size="36" fill="#162e42" data-wait="0">조회 결과</text>
+<text x="482" y="158" font-size="32" fill="#c64c29" data-wait="0">MCP</text>
+<path d="M749 53L925 48L931 215L752 219L749 53" transform="translate(0 0)" fill="none" stroke="#162e42" stroke-width="5" data-wait="0"></path>
+<path d="M752 98L926 94" transform="translate(0 0)" fill="none" stroke="#162e42" stroke-width="5" data-wait="0"></path>
+<path d="M751 139L929 135" transform="translate(0 0)" fill="none" stroke="#162e42" stroke-width="5" data-wait="0"></path>
+<path d="M751 179L931 175" transform="translate(0 0)" fill="none" stroke="#162e42" stroke-width="5" data-wait="0"></path>
+<path d="M808 98L812 216" transform="translate(0 0)" fill="none" stroke="#162e42" stroke-width="5" data-wait="0"></path>
+<path d="M765 76L859 72L772 87L899 70" transform="translate(0 0)" fill="none" stroke="#ffbc19" stroke-width="9" data-wait="0"></path>
+<path d="M0 0l24 -2" transform="translate(768 119)" fill="none" stroke="#007c73" stroke-width="4" data-wait="0"></path>
+<path d="M61 0l68 -2" transform="translate(768 119)" fill="none" stroke="#007c73" stroke-width="4" data-wait="0"></path>
+<path d="M0 0l24 -2" transform="translate(768 158)" fill="none" stroke="#007c73" stroke-width="4" data-wait="0"></path>
+<path d="M61 0l68 -2" transform="translate(768 158)" fill="none" stroke="#007c73" stroke-width="4" data-wait="0"></path>
+<path d="M0 0l24 -2" transform="translate(768 199)" fill="none" stroke="#007c73" stroke-width="4" data-wait="0"></path>
+<path d="M61 0l68 -2" transform="translate(768 199)" fill="none" stroke="#007c73" stroke-width="4" data-wait="0"></path>
+<text x="842" y="271" font-size="35" fill="#162e42" data-wait="0">시트 조회 도구</text>
+</svg>
