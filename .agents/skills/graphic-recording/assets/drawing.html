@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>그래픽 레코딩</title>
+<style>
+body{margin:0;min-height:100dvh;display:grid;place-content:center;background:#fffaf0;color:#162e42}
+canvas{display:block;width:min(100vw,calc((100dvh - 90px)*var(--ratio)));height:auto;margin:auto}
+nav{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;margin:10px auto}
+button{font:16px sans-serif;padding:7px 13px;border:1px solid #007c73;color:#007c73;background:white;border-radius:16px}
+input{accent-color:#007c73;width:min(32vw,320px)}
+@media print{nav{display:none}}
+</style>
+<canvas role="img"></canvas>
+<nav><button id="pause">일시 정지</button><input type="range" aria-label="진행 시간" min="0" max="1000" value="0"><button id="replay">다시 그리기</button><button id="save">PNG 저장</button></nav>
+<script>
+'use strict'
+// SCENE START
+const width=1120,height=420,speed=1,description='정책을 작성하고 실행 결과를 관찰해 정책과 작업 환경을 개선한다.'
+function draw(){
+ pen('M88 75L107 256L288 236L274 29L130 44L88 75L135 71L130 43',6)
+ pen('M128 98l-13 1 4 29 30 -3 -1 -13M156 100l85 -10M131 149l-10 1 3 28 30 -2 -2 -14M160 151l88 -8M134 201l-8 0 2 29 30 -3 -2 -13M165 199l76 -7',4)
+ pen('M123 107l10 9 16 -28M127 157l9 9 16 -28M133 211l9 8 17 -31',7,sea)
+ pen('M104 69l20 -19 -2 12 -10 3M165 114L222 107M168 167L218 161',8,yellow)
+ label(187,302,'① 정책 작성',28)
+ pen('M313 145Q357 127 402 141M379 120L406 141L380 156',6,sea)
+ pen('M503 86L493 23L612 19L618 83M523 43L584 40M524 61L568 60M466 86L649 80Q686 79 685 111L680 199Q679 218 645 218M531 218L451 220Q426 220 431 184L435 106Q434 83 466 86',6)
+ pen('M457 119L470 107L490 106M458 132L481 108M480 127L494 110M637 114l16 -15M650 127l18 -22',8,sea)
+ pen('M526 151L643 148M541 157L527 249L646 246L626 155M541 158L588 207L627 156M532 247L570 196M608 191L644 244',5)
+ pen('M466 157a16 16 0 1 1 1 0M465 149L467 133M446 207l62 -2M649 207l18 -3',5)
+ pen('M527 102L608 98L524 118L612 108L539 130L604 122',10,yellow)
+ label(556,302,'② 하네스로 실행',28)
+ pen('M702 141Q740 128 786 139M766 122L789 140L768 159',6,sea)
+ pen('M814 102L967 81L980 186L828 204L814 102M817 103L902 150L966 83M831 201L884 142M924 133L975 183',5)
+ pen('M864 86L869 51L1015 66L1001 164L979 161M870 52L911 88M1015 67L986 85',5)
+ pen('M977 130C897 79 845 206 934 223C997 237 1022 161 975 129M973 211L1054 267L1069 246L994 196',7)
+ pen('M929 146Q899 164 913 191M1031 124L1065 111M1046 144L1084 144M1041 168L1065 181',8,yellow)
+ label(934,302,'③ 결과 관찰',28)
+ wait(380)
+ pen('M936 325C937 391 874 373 751 375Q575 372 379 379C240 381 180 395 187 325M168 349L187 319L210 346M555 375L557 324M536 347L557 320L576 345',6,sea)
+}
+// SCENE END
+// Every M is a pen lift. The paths are sampled once, with pressure and hand drift.
+const navy='#162e42', sea='#007c73', yellow='#ffbc19', orange='#d15631'
+let strokes,ctx,duration,clock,playing,frame,seed
+function random(){seed=(seed*16807)%2147483647;return seed/2147483647}
+function pen(d,w=5,c=navy,ox=0,oy=0){
+ if(!d.trim().startsWith('M')||d.includes('m'))throw Error('Use absolute M for every pen lift')
+ for(const part of d.split('M').slice(1)){
+  const curve=document.createElementNS('http://www.w3.org/2000/svg','path')
+  curve.setAttribute('d','M'+part)
+  const len=curve.getTotalLength(), count=Math.max(1,Math.ceil(len/1.7))
+  const pts=[], phase=random()*6, thickness=w*(.88+.22*random())
+  for(let j=0;j<=count;j++){
+   const t=j/count, s=t*len, p=curve.getPointAtLength(s)
+   const drift=Math.min(1,len/40)
+   const x=p.x+ox+drift*(.7*Math.sin(s/9+phase)+.28*Math.sin(s/3+phase))
+   const y=p.y+oy+drift*(.84*Math.cos(s/12+phase)+.26*Math.cos(s/4+phase))
+   const pressure=(.82+.19*Math.sin(s/26+phase)+.09*random())*(.56+.44*Math.min(1,t*8,(1-t)*9))
+   pts.push({x,y,w:thickness*pressure})
+  }
+  const ms=(36+len*.85)*(.86+random()*.26)
+  strokes.push({start:duration,ms,pts,c})
+  duration+=ms+24
+ }
+}
+function label(x,y,text,size=25,c=navy){
+ strokes.push({start:duration,ms:160,x,y,text,size,c})
+ duration+=230
+}
+
+function wait(ms){duration+=ms}
+const slider=document.querySelector('input'), pause=document.querySelector('#pause')
+function render(ms){
+ clock=Math.min(duration,ms)
+ ctx.clearRect(0,0,width,height)
+ for(const item of strokes){
+  if(item.start>clock)break
+  let t=Math.min(1,(clock-item.start)/item.ms)
+  if(item.text !== undefined){
+   ctx.globalAlpha=t
+   ctx.fillStyle=item.c
+   ctx.font='bold '+item.size+'px "Apple SD Gothic Neo","Malgun Gothic",sans-serif'
+   ctx.textAlign='center'
+   ctx.fillText(item.text,item.x,item.y)
+   ctx.globalAlpha=1
+   continue
+  }
+  const pts=item.pts
+  const end=t===1?pts.length-1:Math.floor((t-.065*Math.sin(2*Math.PI*t))*(pts.length-1))
+  ctx.strokeStyle=item.c
+  ctx.lineCap='round'
+  for(let j=1;j<=end;j++){
+   ctx.beginPath()
+   ctx.moveTo(pts[j-1].x,pts[j-1].y)
+   ctx.lineTo(pts[j].x,pts[j].y)
+   ctx.lineWidth=pts[j].w
+   ctx.stroke()
+  }
+  if(t<1&&playing){
+   ctx.fillStyle=item.c
+   ctx.beginPath()
+   ctx.arc(pts[end].x,pts[end].y,3.5,0,2*Math.PI)
+   ctx.fill()
+  }
+ }
+ slider.value=Math.round(clock/duration*1000)
+}
+function stop(){
+ cancelAnimationFrame(frame);playing=false
+ pause.textContent=clock>=duration?'재생':'계속 그리기'
+}
+function run(){
+ stop()
+ if(clock>=duration)clock=0
+ playing=true
+ pause.textContent='일시 정지'
+ const begin=performance.now()-clock/speed
+ function tick(now){
+  render(Math.max(0,(now-begin)*speed))
+  if(clock<duration)frame=requestAnimationFrame(tick)
+  else stop()
+ }
+ frame=requestAnimationFrame(tick)
+}
+
+const canvas=document.querySelector('canvas')
+canvas.width=width*2
+canvas.height=height*2
+canvas.style.setProperty('--ratio',width/height)
+canvas.setAttribute('aria-label',description)
+ctx=canvas.getContext('2d')
+ctx.scale(2,2)
+seed=1618
+strokes=[]
+duration=clock=0
+draw()
+if(!strokes.length || !(speed>0)) throw Error('Check the scene and speed')
+function seek(fraction){
+ cancelAnimationFrame(frame)
+ playing=false
+ render(duration*Math.min(1,Math.max(0,fraction)))
+ stop()
+}
+function replay(){seek(0);run()}
+function png(){
+ const before=clock
+ render(duration)
+ const result=canvas.toDataURL('image/png')
+ render(before)
+ return result
+}
+window.ink={seek,replay,run,stop,png,canvas,get duration(){return duration/speed},get progress(){return clock/duration}}
+pause.onclick=()=>playing?stop():run()
+slider.oninput=()=>seek(slider.value/1000)
+document.getElementById('replay').onclick=replay
+document.getElementById('save').onclick=()=>{
+ const link=document.createElement('a')
+ link.download='drawing.png'
+ link.href=png()
+ link.click()
+}
+window.addEventListener('beforeprint',()=>seek(1))
+if(location.hash==='#still'||matchMedia('(prefers-reduced-motion: reduce)').matches)seek(1)
+else replay()
+</script></html>

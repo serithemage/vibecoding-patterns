@@ -1,0 +1,4 @@
+interface:
+  display_name: "그래픽 레코딩"
+  short_description: "손으로 한 획씩 그리는 일러스트와 발표용 애니메이션 제작"
+  default_prompt: "$graphic-recording 이 내용을 설명하는 손그림 일러스트를 만들고, 발표 순서에 따라 한 획씩 그려지게 해 줘."
