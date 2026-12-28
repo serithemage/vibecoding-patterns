@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>같은 이름을 지워도 될까? · 비개발자를 위한 바이브 코딩 튜토리얼</title>
+<meta name="description" content="가상 밋업 명단으로 문제 정의부터 AI 인터뷰, 하네스, 자동 테스트와 배포까지 따라가는 일곱 단계.">
+<style>
+__FONTS__
+:root{--paper:#fffaf0;--ink:#162e42;--green:#006d62;--hair:#d6d9cb;--rust:#b44224;--mark:#ffdb74;font-family:Gowun,sans-serif;color:var(--ink);background:var(--paper);scroll-padding-top:88px}
+*{box-sizing:border-box}
+body{margin:0;word-break:keep-all;overflow-wrap:anywhere;line-height:1.8;font-size:19px}
+a{color:var(--green);text-decoration-thickness:1px;text-underline-offset:4px}
+a:hover{color:var(--rust)}
+button,select{font:inherit;cursor:pointer;color:inherit}
+button{font-weight:700;border:0;background:var(--green);color:white;padding:8px 16px;border-radius:5px;font-size:16px}
+button:hover{background:var(--ink)}
+:focus-visible{outline:3px solid var(--rust);outline-offset:4px}
+.bar{position:sticky;top:0;background:var(--paper);z-index:4;border-bottom:1px solid var(--hair)}
+header,.wrap,.hero,footer{max-width:1150px;padding:0 38px;margin:auto}
+header,footer,.line{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header{height:65px;font-size:16px}
+header a,footer a,.line a,nav a{text-decoration:none;font-weight:700}
+header a:first-child{color:var(--ink);font:700 26px Gaegu}
+#progress{height:3px;background:var(--green);width:0;position:absolute;bottom:-2px}
+.hero{display:grid;grid-template-columns:1.8fr 1fr;align-items:center;padding-block:54px 38px;gap:26px}
+.hero svg{width:100%;max-height:345px}
+h1,h2{font:700 clamp(42px,5.6vw,75px)/1.04 Gaegu,sans-serif;letter-spacing:-.055em;margin:16px 0 22px}
+h1 span{background:linear-gradient(transparent 76%,var(--mark) 76% 93%,transparent 93%)}
+.hero p{margin:0 0 22px;max-width:590px;font-size:20px}
+small,.line{font:400 15px/1.4 D2Coding,monospace;color:var(--green)}
+.hero a{font-weight:bold}
+.wrap{display:grid;grid-template-columns:238px minmax(0,1fr);gap:64px}
+aside{align-self:start;position:sticky;top:96px}
+nav{display:grid;gap:2px;border-top:2px solid var(--ink);padding-top:14px}
+nav a{display:flex;gap:12px;align-items:baseline;font-size:16px;padding:7px 4px;color:var(--ink)}
+nav a b{color:var(--green);font:400 14px D2Coding}
+nav a[aria-current]{text-decoration:underline;text-decoration-thickness:4px;text-decoration-color:var(--mark)}
+aside p,footer{font-size:15px}
+aside p{margin-top:24px;color:#546470}
+section{border-top:2px solid var(--ink);padding:26px 0 62px}
+h2{font-size:clamp(38px,4vw,52px);margin:22px 0}
+h3{font-size:26px;line-height:1.45;margin:44px 0 8px}
+strong,h3{font-weight:700;color:#123c42}
+p{margin:14px 0 22px}
+figure{margin:26px auto;text-align:center}
+figure svg{max-width:100%;max-height:320px}
+blockquote,pre{margin:22px 0;padding:22px 24px;background:var(--ink);color:var(--paper);border-radius:7px;white-space:pre-wrap;font:400 16px/1.8 D2Coding,monospace;word-break:normal}
+blockquote{white-space:normal}
+blockquote p{margin:0}
+blockquote:before{content:'❯';color:#72e5be;float:left;margin-right:12px}
+blockquote button{display:block;background:none;color:#90edcf;padding:0;margin:12px 0 0 auto;font:inherit;font-size:14px;text-decoration:underline;text-underline-offset:4px}
+blockquote button:hover{color:white}
+code{font:inherit}
+table{width:100%;font-size:17px;line-height:1.6;border-collapse:collapse;margin:18px 0}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--hair)}
+th{color:var(--green);border-bottom:2px solid}
+.lab{padding:22px 0;margin:24px 0;border-block:2px solid var(--green);font-size:17px}
+.lab select{border:1px solid var(--green);background:white;padding:7px;border-radius:4px;max-width:100%}
+.lab label{font-weight:bold}
+.lab .actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.secondary{background:transparent;color:var(--green);border:1px solid}
+.secondary:hover{color:white}
+output{display:block;margin-top:16px;font-weight:bold}
+.ok{color:var(--green)}.warn{color:var(--rust)}
+.lab td:last-child{font-weight:bold}
+footer{border-top:1px solid var(--hair);padding-block:30px}
+li{margin-bottom:9px}
+@media(max-width:890px){
+.wrap{display:block}aside{position:static}nav{grid-template-columns:1fr 1fr;gap:0 18px}aside p{margin:12px 0 34px}
+header,.wrap,.hero,footer{padding-inline:24px}.hero{gap:10px}.hero p{font-size:18px}
+}
+@media(max-width:620px){
+body{font-size:17px}header,.wrap,.hero,footer{padding-inline:18px}
+header{height:55px;font-size:14px}header a:first-child{font-size:21px}
+.hero{display:flex;flex-direction:column;align-items:start;padding-block:32px 20px}
+.hero svg{height:180px;align-self:center}.hero p{margin-bottom:12px}
+nav{display:block}nav a{padding-block:4px}h3{font-size:22px}section{padding:20px 0 36px}
+table{font-size:14px}td,th{padding:8px 3px;word-break:normal}
+blockquote,pre{padding:17px;font-size:15px}.line,small{font-size:13px}
+.lab{font-size:15px}.lab button{font-size:14px}footer{flex-wrap:wrap}
+}
+</style>
+<div class="bar"><header><a href="#top">바이브 코딩 패턴과 팁</a><a href="../index.html">발표 슬라이드 ↗</a></header><div id="progress"></div></div>
+<div id="top" class="hero">
+<div><small>AMC 첫 밋업　/　정도현　/　2026. 12. 29.</small>
+<h1>비개발자를 위한<br><span>바이브 코딩</span> 튜토리얼</h1>
+<p>밋업을 신청한 두 김민지에게 안내가 한 통씩 가려면 AI에게 뭐라고 부탁해야 할까요? 가상 명단 다섯 줄로 시작해, 같은 실수를 막는 자동 검사까지 만들어 봅니다.</p>
+<a href="#practice">가상 명단으로 바로 해보기 ↓</a></div>
+__HERO__
+</div>
+<div class="wrap"><aside><nav aria-label="튜토리얼 목차">__NAV__</nav><p>7개 장 · 약 35분 예상<br>브라우저 실습은 무료입니다. 로그인, AI 구독, 실제 메일 발송이 필요 없습니다. 별도 AI 도구나 클라우드를 이용하면 요금이 발생할 수 있습니다.</p></aside>
+<main>__CONTENT__</main></div>
+<footer><a href="#top">맨 위로 ↑</a><a href="../index.html">슬라이드 보기</a><a href="https://github.com/serithemage/vibecoding-patterns">GitHub 원고 ↗</a></footer>
+<script>__SCRIPT__</script></html>

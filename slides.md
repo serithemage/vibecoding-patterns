@@ -50,8 +50,19 @@ style: |
   section h2,section.pattern h2 {font-size:56px}
   section.ink p {font-family:Gaegu,"Apple SD Gothic Neo",sans-serif;font-weight:700;font-size:34px;line-height:1.2;letter-spacing:-.025em}
 
+  section.links {display:block;text-align:center;padding:0}
+  section.links h2 {position:absolute;top:38px;left:0;width:100%}
+  section.links h3,section.links p {position:absolute;margin:0;width:600px;left:28px}
+  section.links h3 {top:136px;font:700 40px/1.1 Gaegu,sans-serif;color:#ffcd59}
+  section.links p {top:196px;font:400 22px/1.6 D2Coding,monospace;letter-spacing:0}
+  section.links h3:nth-of-type(2),section.links p:nth-of-type(2) {left:652px}
+  section.links img,section.links .qr {position:static;width:315px;height:315px;vertical-align:top;margin-bottom:18px}
+  section.links p a {color:#fffaf0}
+  section.links p:last-of-type {left:0;top:580px;width:100%;font:700 32px/1.2 Gaegu,sans-serif}
+  section.links p:last-of-type a {color:#72e5be}
 ---
 <!-- _class: ink -->
+<!-- _footer: "[튜토리얼 읽기](https://serithemage.github.io/vibecoding-patterns/vibe-coding-tutorial/)" -->
 **AMC 첫 밋업　 2026. 12. 29**
 
 # 비개발자를 위한<br>바이브 코딩<br>패턴과 팁
@@ -254,9 +265,9 @@ AI가 읽는 **지침**과 쓰는 **도구**,<br>행동을 제한하는 **권한
 
 ![정책을 작성하고 하네스로 실행한 뒤 결과를 관찰해 양쪽을 고치는 순환](assets/art/policy.svg)
 
-> 행사와 주소가 같으면 초안 하나만 만들도록 정책과 예외 처리 방법을 써 줘.<br>보류 건수가 갑자기 늘면 정책과 하네스 중 어디부터 점검할지도 알려 줘.
+> 수동 승인이 필요한 경우에 대한 정책을 만들어줘. 보안 관련된 내용은 무조건<br>수동승인이 되어야 하니 정책문서를 YAML로 만들고 결정론적으로 처리해줘
 
-<!-- 13:15–14:15 | 첫째, 한 행사와 한 주소에 초안 하나라는 규칙을 사람이 검토합니다. 둘째, 하네스에 명단 읽기와 초안 저장만 허용합니다. 셋째, 생성 수와 보류 수를 봅니다. 보류가 갑자기 늘었다면 입력 형식이 바뀌었는지 확인합니다. 여기서 정책 기반 개발은 이 접근에 붙인 이름입니다. -->
+<!-- 13:15–14:15 | 첫째, 명단을 볼 사람을 추가하는 등 보안에 영향을 주는 변경은 반드시 사람이 승인한다는 정책을 정합니다. 둘째, 프로그램이 YAML에 적힌 규칙을 검사하고 승인 전에는 실행을 막게 합니다. 셋째, 승인 없이 권한을 바꾸는 시도가 차단되는지 시험하고 기록을 검토합니다. 결정론적이란 같은 입력과 상태에서 같은 결과가 나온다는 뜻입니다. 여기서 중요한 것은 승인 없이 실행할 수 없게 하는 일입니다. -->
 
 ---
 <!-- _class: pattern -->
@@ -264,7 +275,7 @@ AI가 읽는 **지침**과 쓰는 **도구**,<br>행동을 제한하는 **권한
 
 **확률적 생성**　AI가 쓰는 안내 문구는 실행할 때마다 달라질 수 있습니다.
 
-**결정적 검사**　프로그램은 같은 입력과 저장 상태에 같은 규칙을 적용합니다.
+**규칙 기반 검사**　프로그램은 같은 입력과 저장 상태에 같은 규칙을 적용합니다.
 
 ```yaml
 unique_by: [event_id, email]
@@ -439,16 +450,17 @@ AWS 스팟 인스턴스는 남는 컴퓨팅 용량을<br>할인된 가격에 쓰
 <!-- 26:45–28:00 | 열 대를 바로 확보할 수 있다는 보장은 없습니다. 배치 점수는 요청한 용량을 얻을 가능성을 나타내며 중단 확률과는 다릅니다. 영상 변환처럼 파일별 재시도가 쉬운 작업이 적합합니다. 한 번 중단되면 처음부터 다시 해야 하는 일이라면 절약분을 잃을 수 있습니다. -->
 
 ---
-<!-- _class: ink -->
-## 내일 AI에게 건넬 세 문장
+<!-- _class: ink links -->
+## 발표 자료와 소스 코드
 
-**시작할 때**<br>`목적이 분명해질 때까지 하나씩 물어봐 줘.`
+### 발표 슬라이드
 
-**맡기기 전에**<br>`성공과 실패를 구별할 예를 하나씩 들어 줘.`
+[![발표 자료 QR 코드](assets/art/qr_deck.svg)](https://serithemage.github.io/vibecoding-patterns/)<br>[https://serithemage.github.io/vibecoding-patterns/](https://serithemage.github.io/vibecoding-patterns/)
 
-**같은 실수가 반복되면**<br>`재발을 막도록 하네스를 고쳐 줘.`
+### GitHub 저장소
 
-![목적, 검증, 재발 방지를 차례로 확인하는 체크리스트](assets/art/end.svg)
+[![저장소 QR 코드](assets/art/qr_repo.svg)](https://github.com/serithemage/vibecoding-patterns)<br>[https://github.com/serithemage/vibecoding-patterns](https://github.com/serithemage/vibecoding-patterns)
 
+[튜토리얼에서 가상 명단으로 직접 해보기](https://serithemage.github.io/vibecoding-patterns/vibe-coding-tutorial/)
 
-<!-- 28:00–30:00 | 첫 요청은 엑셀에서 같은 이름을 지워 달라는 말이었습니다. 인터뷰를 거쳐 행사 번호와 주소가 같을 때만 중복이라는 기준을 정했습니다. 동명이인에게도 안내가 가는지 가상 자료로 확인했고 같은 파일을 다시 넣어도 추가 초안이 생기지 않게 했습니다. 새 버전을 공유하기 전에는 자동 검사와 사람의 검토를 거칩니다. 내일 반복 업무 하나를 고르고 이 세 문장 중 하나를 써 보세요. 감사합니다. -->
+<!-- 28:00–30:00 | 왼쪽 QR 코드는 오늘 보신 발표 자료, 오른쪽은 원고와 소스 코드가 있는 GitHub 저장소입니다. 슬라이드 아래 링크에서 가상 명단으로 실습할 수 있습니다. 처음에는 엑셀에서 같은 이름을 지워 달라고 했습니다. 인터뷰를 거쳐 행사 번호와 주소가 모두 같을 때만 중복으로 정했고, 자동 테스트로 동명이인과 재실행을 확인했습니다. 세 문장을 기억해 주세요. “목적이 분명해질 때까지 하나씩 물어봐 줘.” “성공과 실패를 구별할 예를 하나씩 들어 줘.” “같은 실수가 반복되면 재발을 막도록 하네스를 고쳐 줘.” 촬영할 시간을 드리겠습니다. 감사합니다. -->

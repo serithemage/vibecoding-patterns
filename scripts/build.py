@@ -2,6 +2,7 @@
 from base64 import b64encode
 from tempfile import TemporaryDirectory
 from metr import chart
+from tutorial import build_tutorial
 from pathlib import Path
 import re
 import subprocess
@@ -19,7 +20,8 @@ for scale in ('log','linear'):
 def inline(match):
     name, alt = match.groups()
     svg = (art / f'{name}.svg').read_text()
-    return svg.replace('<svg ', f'<svg role="img" aria-label="{alt}" class="drawing {name}" ', 1)
+    kind = 'qr' if name.startswith('qr_') else 'drawing'
+    return svg.replace('<svg ', f'<svg role="img" aria-label="{alt}" class="{kind} {name}" ', 1)
 
 with TemporaryDirectory() as tmp:
     raw = Path(tmp) / 'slides.html'
@@ -42,7 +44,7 @@ for font in fonts.glob('*.woff2'):
     html = html.replace(path,'data:font/woff2;base64,'+b64encode(font.read_bytes()).decode())
 licenses = '\n'.join(f.read_text() for f in sorted(fonts.glob('*OFL.txt')))
 style = """<style>
-.bespoke-marp-parent:has(.bespoke-marp-active .metr) > .bespoke-marp-osc {
+.bespoke-marp-parent:has(.bespoke-marp-active :is(.metr,.links)) > .bespoke-marp-osc {
   bottom: 3px !important; left: 70% !important;
 }
 </style>"""
@@ -57,3 +59,7 @@ if not alias.exists() and not alias.is_symlink():
     alias.symlink_to(out.relative_to(root))
 if alias.resolve() != out:
     raise ValueError('review.html must link to docs/index.html. Check for a stale copy.')
+
+font_css = '\n'.join(re.findall(r'@font-face\s*\{[^{}]*data:font/woff2[^{}]*\}', html))
+assert font_css.count('@font-face') == 3
+build_tutorial(font_css, licenses)

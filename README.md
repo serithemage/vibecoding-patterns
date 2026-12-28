@@ -2,7 +2,7 @@
 
 2026년 12월 29일 AMC 첫 밋업 · 정도현 · 실습 없이 30분
 
-[발표 자료 열기](docs/index.html) · [METR 축 전환부터 보기](docs/index.html#3) · [Marp 원고](slides.md)
+[발표 자료 열기](https://serithemage.github.io/vibecoding-patterns/) · [튜토리얼](https://serithemage.github.io/vibecoding-patterns/vibe-coding-tutorial/) · [METR 축 전환부터 보기](https://serithemage.github.io/vibecoding-patterns/#3) · [Marp 원고](slides.md)
 
 검수와 발표에 같은 HTML 파일을 사용합니다. 저장소에서 `review.html`을 열어도 같은 파일이 열립니다. 다른 기기로 옮길 때는 글꼴과 그림이 포함된 `docs/index.html` 한 파일을 복사하세요.
 
@@ -12,10 +12,14 @@
 | --- | --- |
 | 00:00–04:15 | 패턴 언어와 METR 그래프 |
 | 04:15–10:30 | 열린 질문에서 의도 문서까지 |
-| 10:30–16:30 | 하네스, 규칙·스킬·훅, [MCP](docs/index.html#13), 정책과 재발 방지 |
+| 10:30–16:30 | 하네스, 규칙·스킬·훅, [MCP](https://serithemage.github.io/vibecoding-patterns/#13), 정책과 재발 방지 |
 | 16:30–21:30 | 테스트 자동화, 랄프 루프, GitHub와 CI/CD |
 | 21:30–24:30 | AI 도구 선택과 개인 업무 |
 | 24:30–30:00 | AWS, 병렬 처리, 스팟과 마무리 |
+
+## 튜토리얼
+
+[밋업 명단으로 배우는 바이브 코딩](https://serithemage.github.io/vibecoding-patterns/vibe-coding-tutorial/)은 7개 장으로 구성했습니다. 예상 학습 시간은 약 35분입니다. 별도 가입이나 유료 도구 없이 브라우저에서 가상 명단 처리와 수정 전후 테스트를 실행할 수 있습니다. [튜토리얼 원고](tutorial/README.md)에는 각 장의 주제와 수정 방법이 있습니다.
 
 ## 파일 위치
 
@@ -35,17 +39,17 @@
 
 ## 빌드와 검수
 
-Python 3.10 이상, Node.js 18 이상과 Marp CLI(검수 환경 4.2.3)를 사용합니다. 저장소 루트에서 다음 명령을 실행하세요.
+Python 3.10 이상, Node.js 18 이상, Pandoc 3와 Marp CLI(검수 환경 4.2.3)를 사용합니다. 저장소 루트에서 다음 명령을 실행하세요.
 
 ```sh
 python3 scripts/build.py
 ```
 
-빌드하면 `assets/art`의 SVG를 다시 만들고, 글꼴과 SVG, [전환 코드](scripts/motion.js)를 `docs/index.html`에 넣습니다. HTML에는 발표자 노트도 포함됩니다. 빌드만으로 배포되지는 않습니다. Marp 편집기 미리보기와 Marp CLI의 기본 출력에서는 두 그래프가 정지 화면으로 표시됩니다.
+빌드하면 `assets/art`의 SVG를 다시 만들고, 글꼴과 SVG, [전환 코드](scripts/motion.js)를 `docs/index.html`에 넣습니다. HTML에는 발표자 노트도 포함됩니다. 튜토리얼은 같은 명령으로 `docs/vibe-coding-tutorial/`에 생성됩니다. GitHub Pages는 main 브랜치의 docs 폴더를 게시합니다. Marp 편집기 미리보기와 Marp CLI의 기본 출력에서는 두 그래프가 정지 화면으로 표시됩니다.
 
 ## 그래픽 레코딩
 
-[삽화 원본](scripts/illustrations.mjs)에서 13개 그림의 획, 색, 순서와 대기 시간을 수정합니다. Marp는 완성된 SVG를 표시합니다. HTML에서는 [재생 코드](scripts/motion.js)가 같은 경로에 필압과 미세한 흔들림을 적용해 그립니다. 외부 이미지나 네트워크가 필요 없습니다.
+[삽화 원본](scripts/illustrations.mjs)에서 손그림의 획, 색, 순서와 대기 시간을 수정합니다. Marp는 완성된 SVG를 표시합니다. HTML에서는 [재생 코드](scripts/motion.js)가 같은 경로에 필압과 미세한 흔들림을 적용해 그립니다. 외부 이미지나 네트워크가 필요 없습니다.
 
 동작 줄이기가 켜진 기기에서는 파일을 처음 열 때 완성된 그림이 보입니다. R을 누르거나 다른 장에서 해당 장으로 이동하면 그림이 재생됩니다.
 
