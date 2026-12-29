@@ -84,6 +84,31 @@ style: |
   section.links p a {color:#fffaf0}
   section.links p:last-of-type {left:0;top:580px;width:100%;font:700 32px/1.2 Gaegu,sans-serif}
   section.links p:last-of-type a {color:#72e5be}
+  section.amc h1 {font-size:89px;line-height:.98;margin:0 0 10px}
+  section.amc p {font-size:31px}
+  section.amc p:first-of-type {font:700 42px Gaegu,sans-serif;color:#007366;margin:8px 0 28px}
+  section.amc .drawing,section.amc img {width:524px;height:480px;top:110px;right:43px}
+  section.invite {display:block;align-content:start;padding:64px 76px}
+  section.invite h2 {font-size:58px;margin:0 0 26px}
+  section.invite p {font-size:31px;line-height:1.55}
+  section.invite img[alt^="마이크"],section.invite .drawing {left:107px;top:385px;width:543px;height:254px}
+  section.invite img[alt^="AMC"],section.invite .qr {position:static;vertical-align:top;margin-bottom:14px;width:328px;height:328px}
+  section.invite p:last-of-type {position:absolute;top:171px;left:733px;margin:0;width:488px;text-align:center;font:400 23px/1.7 D2Coding,monospace;letter-spacing:0}
+  section.invite strong {font:700 36px Gaegu,sans-serif}
+---
+<!-- _class: amc -->
+# AI Makers<br>Community
+
+Imagine. Make. Share.
+
+**AMC**는 AI로 무언가를 만들며 배운 경험을<br>나누는 비영리 커뮤니티입니다.
+
+개발자, 현장 실무자, 크리에이터가<br>서로의 작업을 보며 배웁니다.
+
+![웹 프로그램과 영상을 서로 보여 주는 두 메이커](assets/art/makers.svg)
+
+<!-- 00:00–00:20 | AI Makers Community, 줄여서 AMC입니다. 직접 영상을 만든 실무자와 프로그램을 만든 개발자가 만나면 서로에게 당연했던 노하우가 다른 사람에게는 새로운 아이디어가 됩니다. 오늘은 개발자들이 쓰는 말 몇 가지를 함께 나누겠습니다. -->
+
 ---
 <!-- _class: ink -->
 <!-- _footer: "[발표 해설 읽기](https://serithemage.github.io/vibecoding-patterns/vibe-coding-tutorial/)" -->
@@ -95,7 +120,7 @@ style: |
 
 ![말풍선에서 완성된 프로그램까지](assets/art/cover.svg)
 
-<!-- 00:00–00:45 | 1995년부터 개발자로 일했습니다. 2024년부터는 여러 프로젝트에서 AI와 대화하며 프로그램을 만들고 있습니다. 오늘은 개발자들이 쓰는 말 중 내일 바로 써먹을 수 있는 표현부터 소개하겠습니다. -->
+<!-- 00:20–00:45 | 1995년부터 개발자로 일했습니다. 2024년부터는 여러 프로젝트에서 AI와 대화하며 프로그램을 만들고 있습니다. 오늘은 개발자들이 쓰는 말 중 내일 바로 써먹을 수 있는 표현부터 소개하겠습니다. -->
 
 ---
 <!-- _class: pattern -->
@@ -486,4 +511,18 @@ Claude Code, Codex, Antigravity 중 익숙한 도구로 작은 일을 맡겨 보
 
 [발표 해설과 그림으로 다시 읽기](https://serithemage.github.io/vibecoding-patterns/vibe-coding-tutorial/)
 
-<!-- 28:00–30:00 | 왼쪽 QR 코드는 오늘 보신 발표 자료, 오른쪽은 원고와 소스 코드가 있는 GitHub 저장소입니다. 슬라이드 아래 링크에서 오늘의 개념을 그림과 함께 다시 읽을 수 있습니다. 처음에는 엑셀에서 같은 이름을 지워 달라고 했습니다. 인터뷰를 거쳐 행사 번호와 주소가 모두 같을 때만 중복으로 정했고, 자동 테스트로 동명이인과 재실행을 확인했습니다. 세 문장을 기억해 주세요. “목적이 분명해질 때까지 하나씩 물어봐 줘.” “성공과 실패를 구별할 예를 하나씩 들어 줘.” “같은 실수가 반복되면 재발을 막도록 하네스를 고쳐 줘.” 촬영할 시간을 드리겠습니다. 감사합니다. -->
+<!-- 28:00–29:40 | 왼쪽 QR 코드는 오늘 보신 발표 자료, 오른쪽은 원고와 소스 코드가 있는 GitHub 저장소입니다. 슬라이드 아래 링크에서 오늘의 개념을 그림과 함께 다시 읽을 수 있습니다. 처음에는 엑셀에서 같은 이름을 지워 달라고 했습니다. 인터뷰를 거쳐 행사 번호와 주소가 모두 같을 때만 중복으로 정했고, 자동 테스트로 동명이인과 재실행을 확인했습니다. 세 문장을 기억해 주세요. “목적이 분명해질 때까지 하나씩 물어봐 줘.” “성공과 실패를 구별할 예를 하나씩 들어 줘.” “같은 실수가 반복되면 재발을 막도록 하네스를 고쳐 줘.” 촬영할 시간을 드리겠습니다. 감사합니다. -->
+
+---
+<!-- _class: invite -->
+## 다음 밋업에서는 어떤 이야기를 나눌까요?
+
+AI로 만든 작은 도구도,<br>예상과 다르게 작동한 첫 시도도 반갑습니다.
+
+무엇을 만들었고, 어디서 막혔고,<br>어떻게 풀었는지 **AMC**에서 들려주세요.
+
+![마이크를 다음 발표자에게 건네는 두 손](assets/art/mic.svg)
+
+[![AMC 홈페이지 QR 코드](assets/art/qr_amc.svg)](https://ai-makers-community.github.io/)<br>**AI Makers Community**<br>[ai-makers-community.github.io](https://ai-makers-community.github.io/)
+
+<!-- 29:40–30:00 | 여러분이 AI로 만들어 본 작은 도구나 처음에 잘되지 않았던 시도도 좋은 발표 주제입니다. 어느 부분에서 막혔고 어떻게 풀었는지 다음 모임에서 들려주세요. 오른쪽 QR 코드를 비추면 AMC 홈페이지에서 모임을 더 알아볼 수 있습니다. 감사합니다. -->

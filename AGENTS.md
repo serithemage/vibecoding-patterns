@@ -24,6 +24,6 @@
 ## 빌드와 배포 검증
 
 1. [README.md](README.md)의 도구를 준비하고 저장소 루트에서 `python3 scripts/build.py`를 실행한다. 검수 경로인 review.html은 docs/index.html을 가리키는 상대 링크다.
-2. 브라우저에서 수정한 장의 시작·중간·완성 화면을 확인한다. 삽화는 R 재생과 S 즉시 완성, METR은 3장과 4장 사이의 양방향 전환을 확인한다. 해설은 데스크톱과 모바일에서 해당 장의 그림, 노트, 링크를 확인한다.
+2. 브라우저에서 수정한 장의 시작·중간·완성 화면을 확인한다. 삽화는 R 재생과 S 즉시 완성, METR은 4장과 5장 사이의 양방향 전환을 확인한다. 해설은 데스크톱과 모바일에서 해당 장의 그림, 노트, 링크를 확인한다.
 3. `git status --short`와 `git diff --check`로 범위를 확인한다. 승인된 파일만 스테이징하고 `git diff --cached --check`를 실행한다. 큰 변경은 목적별로 커밋한다.
 4. 푸시 승인 범위에서 각 원격의 커밋을 로컬과 대조한다. 배포하는 경우 해당 커밋의 Pages 성공 상태와 [발표](https://serithemage.github.io/vibecoding-patterns/) 및 [해설](https://serithemage.github.io/vibecoding-patterns/vibe-coding-tutorial/)을 비로그인 상태에서 확인한다.

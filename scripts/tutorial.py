@@ -10,9 +10,9 @@ root = Path(__file__).resolve().parents[1]
 source = root / 'tutorial'
 dest = root / 'docs/vibe-coding-tutorial'
 chapters = [
-    (1,4,'패턴 언어와 AI의 능력'), (5,10,'질문과 의도 공학'),
-    (11,13,'하네스와 도구 연결'), (14,18,'정책과 테스트 자동화'),
-    (19,20,'변경 이력과 배포'), (21,22,'AI 도구를 고르는 기준'), (23,27,'개인 도구와 클라우드')
+    (1,5,'패턴 언어와 AI의 능력'), (6,11,'질문과 의도 공학'),
+    (12,14,'하네스와 도구 연결'), (15,19,'정책과 테스트 자동화'),
+    (20,21,'변경 이력과 배포'), (22,23,'AI 도구를 고르는 기준'), (24,29,'개인 도구와 클라우드')
 ]
 demo = """<div id="practice" class="lab">
 <div class="actions"><label for="rule">중복으로 볼 기준</label>
@@ -33,7 +33,7 @@ calculator = """<div id="batch" class="lab">
 <table aria-label="1 PB 처리 예상 시간과 컴퓨팅 비용"><thead><tr><th>실행 방식</th><th>소요 시간</th><th>컴퓨팅 비용</th></tr></thead><tbody id="estimate"></tbody></table>
 <output id="required" aria-live="polite"></output>
 <p>1 PB 전체를 읽는 이론값입니다. 대기·중단·저장·네트워크 비용은 제외합니다. 여기서는 AWS 자원을 생성하지 않습니다.</p>
-<button id="baseline" class="secondary">26장 가정으로 초기화</button></div>"""
+<button id="baseline" class="secondary">27장 가정으로 초기화</button></div>"""
 
 def picture(name, desc):
     svg = (root/'assets/art'/f'{name}.svg').read_text()
