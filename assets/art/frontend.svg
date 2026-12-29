@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 354" data-sketch="true" stroke-linecap="round" stroke-linejoin="round" font-family="Gaegu,Apple SD Gothic Neo,Malgun Gothic,sans-serif" font-weight="700" text-anchor="middle" letter-spacing="0">
+<text x="96" y="76" font-size="32" fill="#162e42" data-wait="0">의도 문서</text>
+<text x="96" y="113" font-size="32" fill="#162e42" data-wait="0">요건정의서</text>
+<path d="M166 86Q208 65 244 80" transform="translate(0 0)" fill="none" stroke="#007c73" stroke-width="5" data-wait="0"></path>
+<path d="M228 61L248 81L222 90" transform="translate(0 0)" fill="none" stroke="#007c73" stroke-width="5" data-wait="0"></path>
+<path d="M288 102L362 100L367 200L292 203L288 102" transform="translate(0 0)" fill="none" stroke="#162e42" stroke-width="4" data-wait="0"></path>
+<path d="M311 111L338 110" transform="translate(0 0)" fill="none" stroke="#162e42" stroke-width="4" data-wait="0"></path>
+<path d="M297 124L349 122L350 144L300 146L297 124" transform="translate(0 0)" fill="none" stroke="#162e42" stroke-width="4" data-wait="0"></path>
+<path d="M303 158L331 156" transform="translate(0 0)" fill="none" stroke="#162e42" stroke-width="4" data-wait="0"></path>
+<path d="M303 171L322 170" transform="translate(0 0)" fill="none" stroke="#162e42" stroke-width="4" data-wait="0"></path>
+<path d="M323 193L333 192" transform="translate(0 0)" fill="none" stroke="#162e42" stroke-width="4" data-wait="0"></path>
+<path d="M339 178L345 157L383 110L398 122L359 169L339 178" transform="translate(0 0)" fill="none" stroke="#162e42" stroke-width="4" data-wait="0"></path>
+<path d="M346 158L358 168" transform="translate(0 0)" fill="none" stroke="#162e42" stroke-width="4" data-wait="0"></path>
+<path d="M377 120L390 130" transform="translate(0 0)" fill="none" stroke="#162e42" stroke-width="4" data-wait="0"></path>
+<path d="M354 155L376 130L360 158" transform="translate(0 0)" fill="none" stroke="#ffbc19" stroke-width="6" data-wait="0"></path>
+<path d="M307 135L337 132" transform="translate(0 0)" fill="none" stroke="#ffbc19" stroke-width="6" data-wait="0"></path>
+<text x="345" y="237" font-size="31" fill="#007c73" data-wait="0">목업·프로토타입</text>
+<path d="M490 178C489 26 210 22 200 170C193 337 492 339 490 178Z" fill="none" stroke="#007c73" stroke-width="6" data-period="3500" data-wait="0"></path>
+<path d="M365 42L342 55L363 68" transform="translate(0 0)" fill="none" stroke="#007c73" stroke-width="5" data-wait="0"></path>
+<path d="M305 286L328 297L307 310" transform="translate(0 0)" fill="none" stroke="#007c73" stroke-width="5" data-wait="0"></path>
+<text x="490" y="40" font-size="32" fill="#162e42" data-wait="0">직접 써 보기</text>
+<path d="M489 57Q492 103 490 158" transform="translate(0 0)" fill="none" stroke="#162e42" stroke-width="3" data-wait="0"></path>
+<path d="M478 145L490 163L502 144" transform="translate(0 0)" fill="none" stroke="#162e42" stroke-width="4" data-wait="0"></path>
+<path d="M486 168L496 175L484 182L497 179" transform="translate(0 0)" fill="none" stroke="#ffbc19" stroke-width="11" data-wait="0"></path>
+<path d="M230 253L181 282" transform="translate(0 0)" fill="none" stroke="#007c73" stroke-width="4" data-wait="0"></path>
+<path d="M188 261L179 284L204 285" transform="translate(0 0)" fill="none" stroke="#007c73" stroke-width="4" data-wait="0"></path>
+<text x="90" y="268" font-size="30" fill="#162e42" data-wait="0">문제 발견</text>
+<text x="90" y="306" font-size="29" fill="#007c73" data-wait="0">의도·요건 수정</text>
+<text x="1012" y="87" font-size="32" fill="#162e42" data-wait="300">개선한 요건</text>
+<path d="M935 79Q895 62 845 89" transform="translate(0 0)" fill="none" stroke="#c64c29" stroke-width="5" data-wait="0"></path>
+<path d="M855 66L841 91L866 95" transform="translate(0 0)" fill="none" stroke="#c64c29" stroke-width="5" data-wait="0"></path>
+<path d="M605 102L758 98L764 193L609 197L605 102" transform="translate(0 0)" fill="none" stroke="#162e42" stroke-width="5" data-wait="0"></path>
+<path d="M609 124L760 120" transform="translate(0 0)" fill="none" stroke="#162e42" stroke-width="5" data-wait="0"></path>
+<path d="M620 114L622 113" transform="translate(0 0)" fill="none" stroke="#162e42" stroke-width="5" data-wait="0"></path>
+<path d="M636 113L638 112" transform="translate(0 0)" fill="none" stroke="#162e42" stroke-width="5" data-wait="0"></path>
+<path d="M650 112L652 111" transform="translate(0 0)" fill="none" stroke="#162e42" stroke-width="5" data-wait="0"></path>
+<path d="M609 198L584 216Q678 221 790 211L764 193" transform="translate(0 0)" fill="none" stroke="#162e42" stroke-width="5" data-wait="0"></path>
+<path d="M663 207L709 205" transform="translate(0 0)" fill="none" stroke="#162e42" stroke-width="5" data-wait="0"></path>
+<path d="M648 184Q603 134 649 133Q692 134 648 184" transform="translate(0 0)" fill="none" stroke="#c64c29" stroke-width="5" data-wait="0"></path>
+<path d="M649 145a6 6 0 1 1 -1 0" transform="translate(0 0)" fill="none" stroke="#c64c29" stroke-width="5" data-wait="0"></path>
+<path d="M682 146L738 144" transform="translate(0 0)" fill="none" stroke="#162e42" stroke-width="4" data-wait="0"></path>
+<path d="M682 161L727 159" transform="translate(0 0)" fill="none" stroke="#162e42" stroke-width="4" data-wait="0"></path>
+<path d="M683 176L715 175" transform="translate(0 0)" fill="none" stroke="#162e42" stroke-width="4" data-wait="0"></path>
+<path d="M687 185L731 183" transform="translate(0 0)" fill="none" stroke="#ffbc19" stroke-width="7" data-wait="0"></path>
+<text x="690" y="269" font-size="36" fill="#c64c29" data-wait="0">실제 구현</text>
+<path d="M490 178C489 -32 887 -38 890 173C894 387 491 382 490 178Z" fill="none" stroke="#c64c29" stroke-width="6" data-period="6300" data-wait="0"></path>
+<path d="M665 8L690 21L669 34" transform="translate(0 0)" fill="none" stroke="#c64c29" stroke-width="5" data-wait="0"></path>
+<path d="M719 320L698 334L720 345" transform="translate(0 0)" fill="none" stroke="#c64c29" stroke-width="5" data-wait="0"></path>
+<path d="M856 262L926 283" transform="translate(0 0)" fill="none" stroke="#c64c29" stroke-width="4" data-wait="0"></path>
+<path d="M909 262L930 284L906 293" transform="translate(0 0)" fill="none" stroke="#c64c29" stroke-width="4" data-wait="0"></path>
+<text x="1016" y="267" font-size="30" fill="#162e42" data-wait="0">문제 발견</text>
+<text x="1016" y="305" font-size="31" fill="#c64c29" data-wait="0">요건 수정</text>
+</svg>

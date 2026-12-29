@@ -45,10 +45,40 @@
   // a new stroke. Only the stroke at the tip changes during a frame.
   const recordings = new WeakMap()
   let activeDrawing
+  let stopCycles
+  function startCycles(svg) {
+    const cycles = recordings.get(svg).cycles
+    if (!cycles.length) return
+    const dots = cycles.map(({color}) => {
+      const dot=document.createElementNS(svg.namespaceURI,'circle')
+      dot.setAttribute('r',10)
+      dot.setAttribute('stroke','#fffaf0')
+      dot.setAttribute('stroke-width',3)
+      dot.setAttribute('fill',color)
+      svg.append(dot)
+      return dot
+    })
+    const start=performance.now()
+    function advance(now) {
+      cycles.forEach(({path,length,period},i)=>{
+        const p=path.getPointAtLength(length*((now-start)%period)/period)
+        dots[i].setAttribute('cx',p.x)
+        dots[i].setAttribute('cy',p.y)
+      })
+      frame=requestAnimationFrame(advance)
+    }
+    stopCycles=()=>{
+      cancelAnimationFrame(frame)
+      dots.forEach(dot=>dot.remove())
+      stopCycles=null
+    }
+    advance(start)
+  }
   function prepare(svg) {
     if (recordings.has(svg)) return recordings.get(svg)
     let seed = 1618, time = 0
     function random() { seed = seed * 16807 % 2147483647; return seed / 2147483647 }
+    const cycles=[]
     const marks = Array.from(svg.children, el => {
       time += Number(el.dataset.wait || 0)
       const start = time
@@ -57,6 +87,9 @@
         return {el, start, ms:160}
       }
       const length = el.getTotalLength()
+      if (el.dataset.period) {
+        cycles.push({path:el.cloneNode(),length,period:Number(el.dataset.period),color:el.getAttribute('stroke')})
+      }
       const count = Math.max(2,Math.ceil(length/1.7))
       const phase = random()*6
       const thickness = Number(el.getAttribute('stroke-width'))*(.88+.22*random())
@@ -90,11 +123,12 @@
         el.setAttribute('d','M'+left.slice(0,n).join(' ')+'L'+right.slice(-n).join(' ')+'Z')
       }}
     })
-    const recording={marks,time}
+    const recording={marks,time,cycles}
     recordings.set(svg,recording)
     return recording
   }
   function complete() {
+    stopCycles?.()
     if (!activeDrawing) return
     cancelAnimationFrame(frame)
     for (const mark of activeDrawing.marks) {
@@ -124,7 +158,10 @@
         index++
       }
       if (index<marks.length) frame=requestAnimationFrame(draw)
-      else activeDrawing=null
+      else {
+        activeDrawing=null
+        startCycles(svg)
+      }
     }
     frame=requestAnimationFrame(draw)
   }

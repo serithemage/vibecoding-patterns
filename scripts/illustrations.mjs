@@ -362,3 +362,43 @@ function intent(){
   label(559,362,'Drop  ·  어느 단계에서든 종료',31,orange)
 }
 sketch(intent,1120,381)
+
+// The two passes touch where a person uses the product. Keep the original
+// centre lines for the travelling dots after the pen has drawn the outlines.
+function frontend(){
+  function cycle(d,c,period){
+    mark('path',`d="${d}" fill="none" stroke="${c}" stroke-width="6" data-period="${period}"`)
+  }
+  label(96,76,'의도 문서',32)
+  label(96,113,'요건정의서',32)
+  pen('M166 86Q208 65 244 80M228 61L248 81L222 90',5,sea)
+  // A rough mobile layout and a pencil.
+  pen('M288 102L362 100L367 200L292 203L288 102M311 111L338 110M297 124L349 122L350 144L300 146L297 124M303 158L331 156M303 171L322 170M323 193L333 192',4)
+  pen('M339 178L345 157L383 110L398 122L359 169L339 178M346 158L358 168M377 120L390 130',4)
+  pen('M354 155L376 130L360 158M307 135L337 132',6,yellow)
+  label(345,237,'목업·프로토타입',31,sea)
+  cycle('M490 178C489 26 210 22 200 170C193 337 492 339 490 178Z',sea,3500)
+  pen('M365 42L342 55L363 68M305 286L328 297L307 310',5,sea)
+  label(490,40,'직접 써 보기',32)
+  pen('M489 57Q492 103 490 158',3)
+  pen('M478 145L490 163L502 144',4)
+  pen('M486 168L496 175L484 182L497 179',11,yellow)
+  pen('M230 253L181 282M188 261L179 284L204 285',4,sea)
+  label(90,268,'문제 발견',30)
+  label(90,306,'의도·요건 수정',29,sea)
+  wait(300)
+  label(1012,87,'개선한 요건',32)
+  pen('M935 79Q895 62 845 89M855 66L841 91L866 95',5,orange)
+  // A working screen with a highlighted new location.
+  pen('M605 102L758 98L764 193L609 197L605 102M609 124L760 120M620 114L622 113M636 113L638 112M650 112L652 111M609 198L584 216Q678 221 790 211L764 193M663 207L709 205',5)
+  pen('M648 184Q603 134 649 133Q692 134 648 184M649 145a6 6 0 1 1 -1 0',5,orange)
+  pen('M682 146L738 144M682 161L727 159M683 176L715 175',4)
+  pen('M687 185L731 183',7,yellow)
+  label(690,269,'실제 구현',36,orange)
+  cycle('M490 178C489 -32 887 -38 890 173C894 387 491 382 490 178Z',orange,6300)
+  pen('M665 8L690 21L669 34M719 320L698 334L720 345',5,orange)
+  pen('M856 262L926 283M909 262L930 284L906 293',4,orange)
+  label(1016,267,'문제 발견',30)
+  label(1016,305,'요건 수정',31,orange)
+}
+sketch(frontend,1120,354)
