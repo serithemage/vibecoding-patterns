@@ -44,6 +44,12 @@ for font in fonts.glob('*.woff2'):
     html = html.replace(path,'data:font/woff2;base64,'+b64encode(font.read_bytes()).decode())
 licenses = '\n'.join(f.read_text() for f in sorted(fonts.glob('*OFL.txt')))
 style = """<style>
+section > .slide-clock {
+  position: absolute; top: 12px; right: 22px; z-index: 1;
+  font: 400 22px/1 D2Coding, monospace; letter-spacing: 0;
+  color: inherit; pointer-events: none; user-select: none;
+}
+@media print { section > .slide-clock { display: none } }
 .bespoke-marp-parent:has(.bespoke-marp-active :is(.metr,.links)) > .bespoke-marp-osc {
   bottom: 3px !important; left: 70% !important;
 }

@@ -1,4 +1,25 @@
 (() => {
+  // Keep the clock inside each slide's viewBox so it scales in fullscreen.
+  const clocks = Array.from(document.querySelectorAll('.bespoke-marp-slide section'), section => {
+    const clock = document.createElement('time')
+    clock.className = 'slide-clock'
+    clock.setAttribute('aria-label', '현재 시각')
+    section.append(clock)
+    return clock
+  })
+  let minuteTimer
+  function updateClocks() {
+    clearTimeout(minuteTimer)
+    const now = new Date()
+    const localTime = [now.getHours(), now.getMinutes()]
+      .map(value => String(value).padStart(2, '0')).join(':')
+    for (const clock of clocks) clock.textContent = localTime
+    minuteTimer = setTimeout(updateClocks, 60000 - now.getTime() % 60000)
+  }
+  updateClocks()
+  document.addEventListener('visibilitychange', updateClocks)
+  window.addEventListener('pageshow', updateClocks)
+
   const reduce = matchMedia('(prefers-reduced-motion: reduce)')
   let previous
   // Both SVGs share the same model order. Interpolate in chart coordinates
