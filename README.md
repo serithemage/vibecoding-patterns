@@ -11,21 +11,21 @@
 | 시간 | 내용 |
 | --- | --- |
 | 00:00–04:15 | 패턴 언어와 METR 그래프 |
-| 04:15–10:30 | 열린 질문에서 의도 문서까지 |
-| 10:30–16:30 | 하네스, 규칙·스킬·훅, [MCP](https://serithemage.github.io/vibecoding-patterns/#13), 정책과 재발 방지 |
+| 04:15–09:30 | 열린 질문과 의도 공학, 심층 인터뷰 |
+| 09:30–16:30 | 하네스, 규칙·스킬·훅, [MCP](https://serithemage.github.io/vibecoding-patterns/#12), 정책과 재발 방지 |
 | 16:30–21:30 | 테스트 자동화, 랄프 루프, GitHub와 CI/CD |
 | 21:30–24:30 | AI 도구 선택과 개인 업무 |
 | 24:30–30:00 | AWS, 병렬 처리, 스팟과 마무리 |
 
 ## 발표 해설
 
-[비개발자를 위한 바이브 코딩 패턴과 팁](https://serithemage.github.io/vibecoding-patterns/vibe-coding-tutorial/)은 발표 슬라이드 27장과 발표자 노트를 바탕으로 개발자들이 쓰는 개념을 7개 주제로 풀어 쓴 글입니다. 수비드와 패턴 언어, 동명이인과 XY 문제, 중복 처리와 멱등성에서 출발해 자동 검사와 배포, 클라우드까지 이어집니다. 소제목의 번호로 해당 슬라이드를 열고 각 부 끝에서 발표자 노트 원문을 읽을 수 있습니다.
+[비개발자를 위한 바이브 코딩 패턴과 팁](https://serithemage.github.io/vibecoding-patterns/vibe-coding-tutorial/)은 발표 슬라이드 26장과 발표자 노트를 바탕으로 개발자들이 쓰는 개념을 7개 주제로 풀어 쓴 글입니다. 수비드와 패턴 언어, 동명이인과 XY 문제, 중복 처리와 멱등성에서 출발해 자동 검사와 배포, 클라우드까지 이어집니다. 소제목의 번호로 해당 슬라이드를 열고 각 부 끝에서 발표자 노트 원문을 읽을 수 있습니다.
 
 [해설 원고](tutorial/README.md) · [부록의 명단 예제와 비용 계산기](https://serithemage.github.io/vibecoding-patterns/vibe-coding-tutorial/#extra)
 
 ## 파일 위치
 
-- [slides.md](slides.md)에 27장의 원고, 장별 발표 시간과 발표자 노트를 담았습니다.
+- [slides.md](slides.md)에 26장의 원고, 장별 발표 시간과 발표자 노트를 담았습니다.
 - [notes](notes/)에 [초기 구상](notes/ideation.md)과 [그래픽 레코딩 조사](notes/graphic-recording-research.md)를 모았습니다.
 - [assets](assets/)에 그림, 글꼴과 라이선스, METR 측정값을 보관합니다.
 - [samples](samples/)에서 [획 단위 손그림](samples/index.html)과 [이전 시안](samples/reveal.html)을 비교할 수 있습니다.
