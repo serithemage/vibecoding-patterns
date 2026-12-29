@@ -6,26 +6,26 @@
 
 검수와 발표에 같은 HTML 파일을 사용합니다. 저장소에서 `review.html`을 열어도 같은 파일이 열립니다. 다른 기기로 옮길 때는 글꼴과 그림이 포함된 `docs/index.html` 한 파일을 복사하세요.
 
-브라우저에서 3장으로 이동한 뒤 오른쪽 방향키를 누르면 로그축이 선형축으로 바뀝니다. 왼쪽 방향키로 돌아가면 역방향으로 재생됩니다. R을 누르면 현재 장의 손그림이나 축 전환을 다시 재생합니다. S를 누르면 손그림이 즉시 완성됩니다. F는 전체 화면, P는 발표자 보기입니다.
+브라우저에서 3장으로 이동한 뒤 오른쪽 방향키를 누르면 로그축이 선형축으로 바뀝니다. 왼쪽 방향키로 돌아가면 역방향으로 재생됩니다. R을 누르면 현재 장의 손그림이나 축 전환을 다시 재생합니다. S를 누르면 손그림이 즉시 완성됩니다. 10장에서는 두 원의 표시점도 멈춥니다. F는 전체 화면, P는 발표자 보기입니다.
 
 | 시간 | 내용 |
 | --- | --- |
 | 00:00–04:15 | 패턴 언어와 METR 그래프 |
-| 04:15–09:30 | 열린 질문과 의도 공학, 심층 인터뷰 |
-| 09:30–16:30 | 하네스, 규칙·스킬·훅, [MCP](https://serithemage.github.io/vibecoding-patterns/#12), 정책과 재발 방지 |
+| 04:15–10:30 | 열린 질문과 의도 공학, 심층 인터뷰, [프로토타입](https://serithemage.github.io/vibecoding-patterns/#10) |
+| 10:30–16:30 | 하네스, 규칙·스킬·훅, [MCP](https://serithemage.github.io/vibecoding-patterns/#13), 정책과 재발 방지 |
 | 16:30–21:30 | 테스트 자동화, 랄프 루프, GitHub와 CI/CD |
 | 21:30–24:30 | AI 도구 선택과 개인 업무 |
 | 24:30–30:00 | AWS, 병렬 처리, 스팟과 마무리 |
 
 ## 발표 해설
 
-[비개발자를 위한 바이브 코딩 패턴과 팁](https://serithemage.github.io/vibecoding-patterns/vibe-coding-tutorial/)은 발표 슬라이드 26장과 발표자 노트를 바탕으로 개발자들이 쓰는 개념을 7개 주제로 풀어 쓴 글입니다. 수비드와 패턴 언어, 동명이인과 XY 문제, 중복 처리와 멱등성에서 출발해 자동 검사와 배포, 클라우드까지 이어집니다. 소제목의 번호로 해당 슬라이드를 열고 각 부 끝에서 발표자 노트 원문을 읽을 수 있습니다.
+[비개발자를 위한 바이브 코딩 패턴과 팁](https://serithemage.github.io/vibecoding-patterns/vibe-coding-tutorial/)은 발표 슬라이드 27장과 발표자 노트를 바탕으로 개발자들이 쓰는 개념을 7개 주제로 풀어 쓴 글입니다. 수비드와 패턴 언어, 동명이인과 XY 문제, 중복 처리와 멱등성에서 출발해 자동 검사와 배포, 클라우드까지 이어집니다. 소제목의 번호로 해당 슬라이드를 열고 각 부 끝에서 발표자 노트 원문을 읽을 수 있습니다.
 
 [해설 원고](tutorial/README.md) · [부록의 명단 예제와 비용 계산기](https://serithemage.github.io/vibecoding-patterns/vibe-coding-tutorial/#extra)
 
 ## 파일 위치
 
-- [slides.md](slides.md)에 26장의 원고, 장별 발표 시간과 발표자 노트를 담았습니다.
+- [slides.md](slides.md)에 27장의 원고, 장별 발표 시간과 발표자 노트를 담았습니다.
 - [notes](notes/)에 [초기 구상](notes/ideation.md)과 [그래픽 레코딩 조사](notes/graphic-recording-research.md)를 모았습니다.
 - [assets](assets/)에 그림, 글꼴과 라이선스, METR 측정값을 보관합니다.
 - [samples](samples/)에서 [획 단위 손그림](samples/index.html)과 [이전 시안](samples/reveal.html)을 비교할 수 있습니다.
