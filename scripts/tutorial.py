@@ -1,6 +1,7 @@
 """Build a portable Korean tutorial from seven Markdown lessons."""
 from pathlib import Path
 from html import escape
+from sharing import with_sharing
 import csv
 import json
 import re
@@ -92,4 +93,5 @@ def build_tutorial(fonts_css, licenses):
                        ('NAV', ''.join(nav)), ('CONTENT', ''.join(body)), ('SCRIPT', lab),
                        ('DEMO',demo), ('TESTS',tests), ('CALCULATOR', calculator)]:
         page = page.replace(f'__{key}__', value)
+    page = with_sharing(page, guide=True)
     (dest/'index.html').write_text(page.replace('</style>', f'</style><!--\n{licenses}\n-->'))

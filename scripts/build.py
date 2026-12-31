@@ -2,6 +2,7 @@
 from base64 import b64encode
 from tempfile import TemporaryDirectory
 from metr import chart
+from sharing import with_sharing
 from tutorial import build_tutorial
 from pathlib import Path
 import re
@@ -59,7 +60,7 @@ motion = (root / 'scripts/motion.js').read_text()
 html = html.replace('</body>', f'<script>{motion}</script></body>')
 out = root / 'docs/index.html'
 out.parent.mkdir(exist_ok=True)
-out.write_text(html)
+out.write_text(with_sharing(html))
 alias = root / 'review.html'
 if not alias.exists() and not alias.is_symlink():
     alias.symlink_to(out.relative_to(root))
